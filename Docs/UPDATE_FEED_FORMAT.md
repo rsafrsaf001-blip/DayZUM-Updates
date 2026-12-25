@@ -1,4 +1,4 @@
-# DayZ Ultimate Manager V5 update feed
+﻿# DayZ Ultimate Manager V5 update feed
 
 The application is preconfigured to read the public manifest from:
 
@@ -10,8 +10,8 @@ The `.github/workflows/publish-update.yml` workflow runs on a `v*` tag or manual
 
 ```json
 {
-  "version": "5.1.1.0",
-  "packageUrl": "https://github.com/rsafrsaf001-blip/DayZUM-Updates/releases/download/v5.1.1.0/DayZUM-V5-5.1.1.0-win-x64.zip",
+  "version": "5.1.1.1",
+  "packageUrl": "https://github.com/rsafrsaf001-blip/DayZUM-Updates/releases/download/v5.1.1.1/DayZUM-V5-5.1.1.1-win-x64.zip",
   "sha256": "64_HEX_SHA256_CHARACTERS",
   "releaseNotes": "Windows x64 self-contained manager update."
 }
@@ -21,6 +21,6 @@ The ZIP must contain exactly one root-level `DayZ Ultimate Manager V5.exe`. The 
 
 ## First publication
 
-After uploading the source tree to this repository, run the `Publish DayZ Ultimate Manager update` workflow from Actions or push a version tag such as `v5.1.1.0`. The first manifest appears only after a successful Windows build and release publication.
+After uploading the source tree to this repository, run the `Publish DayZ Ultimate Manager update` workflow from Actions or push a version tag such as `v5.1.1.1`. The first manifest appears only after a successful Windows build and release publication.
 
 A GitHub-hosted SHA-256 value protects against accidental or in-transit package corruption; it is not a substitute for a publisher signing key if the GitHub account or repository is compromised.

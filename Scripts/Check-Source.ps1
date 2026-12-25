@@ -48,7 +48,7 @@ foreach ($Relative in $ForbiddenFiles) {
 }
 
 $ProjectText = Get-Content -LiteralPath (Join-Path $Project 'DayZUM.V5.csproj') -Raw -Encoding UTF8
-if ($ProjectText.Contains('<Version>5.1.1.0</Version>') -and $ProjectText.Contains('<AssemblyName>DayZ Ultimate Manager V5</AssemblyName>')) { Pass 'Project version and single-file EXE name are aligned' }
+if ($ProjectText.Contains('<Version>5.1.1.1</Version>') -and $ProjectText.Contains('<AssemblyName>DayZ Ultimate Manager V5</AssemblyName>')) { Pass 'Project version and single-file EXE name are aligned' }
 else { Fail 'Project version or EXE name is not aligned with the updater' }
 
 $ForbiddenPatterns = @(
@@ -68,7 +68,7 @@ foreach ($Rule in $ForbiddenPatterns) {
 if (Test-Path -LiteralPath $ManifestPath -PathType Leaf) {
     try {
         $Manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($Manifest.schemaVersion -ne 1 -or $Manifest.projectVersion -ne '5.1.1.0') {
+        if ($Manifest.schemaVersion -ne 1 -or $Manifest.projectVersion -ne '5.1.1.1') {
             Fail 'Source manifest schema or project version is invalid.'
         } else { Pass 'Source manifest schema and version are valid' }
 

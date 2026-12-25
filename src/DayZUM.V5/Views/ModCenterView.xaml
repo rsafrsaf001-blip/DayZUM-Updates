@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:loc="clr-namespace:DayZUM.V5.Localization"
@@ -76,7 +76,60 @@
                             <TextBlock Text="{loc:Loc S623}" FontSize="10" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
                         </StackPanel>
                     </Border>
-                    <ListBox ItemsSource="{Binding WorkshopItemsView}" SelectedItem="{Binding SelectedWorkshopItem, Mode=TwoWay}"
+                    <TextBlock Text="WORKSHOP" Foreground="{StaticResource AccentBrush}" FontSize="13" FontWeight="Bold" Margin="4,4,4,2" />
+                    <TextBlock Text="{Binding WorkshopCatalogCount}" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="4,0,4,5" />
+                    <ListBox ItemsSource="{Binding WorkshopCatalogView}" SelectedItem="{Binding SelectedWorkshopItem, Mode=TwoWay}"
+                             Background="Transparent" BorderThickness="0" Height="390"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True"
+                             VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                        <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="2,3"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Opacity" Value="1"/></Trigger></Style.Triggers>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="12" Height="132" ClipToBounds="True">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="BorderBrush" Value="#466C88" />
+                                            <Setter Property="BorderThickness" Value="1" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                    <Setter Property="BorderBrush" Value="#70D5F8" />
+                                                    <Setter Property="BorderThickness" Value="2" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Grid>
+                                        <Border Background="#142A3D" />
+                                        <Image Source="{Binding PreviewImagePath}" Stretch="UniformToFill" Opacity="0.76" />
+                                        <Border Background="#C20A1725" />
+                                        <Grid Margin="15,10">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="#F3FAFF" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding WorkshopId}" FontSize="10" Foreground="#91D8F0" Margin="0,4,0,0" />
+                                                <TextBlock Text="{Binding LocalState}" FontSize="10" Foreground="#D6E7F2" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding RegistrationState}" FontSize="10" Foreground="#B8EDCF" FontWeight="SemiBold" Margin="0,5,0,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                <TextBlock Text="PBO" Foreground="#A9C9DA" FontSize="9" HorizontalAlignment="Right" />
+                                                <TextBlock Text="{Binding PboCountDisplay}" FontSize="23" FontWeight="Bold" Foreground="#F5FAFF" HorizontalAlignment="Right" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="MOD LIBRARY" Foreground="{StaticResource AccentBrush}" FontSize="13" FontWeight="Bold" Margin="4,16,4,2" />
+                    <TextBlock Text="{Binding ModLibraryCount}" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="4,0,4,5" />
+                    <ListBox ItemsSource="{Binding ModLibraryView}" SelectedItem="{Binding SelectedWorkshopItem, Mode=TwoWay}"
                              Background="Transparent" BorderThickness="0" Height="390"
                              ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True"
                              VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">

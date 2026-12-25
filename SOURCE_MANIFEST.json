@@ -1,53 +1,14 @@
 {
-  "product": "DayZ Ultimate Manager V5",
-  "version": "5.1.0",
-  "releaseDate": "2026-12-24",
-  "rights": "© Al-Mutairi — All rights reserved",
-  "target": "Windows 11 x64",
-  "framework": ".NET 10 WPF",
-  "publish": "Self-contained single-file win-x64",
-  "binaryIncluded": false,
-  "uiLanguages": [
-    "en-US",
-    "ar-SA"
-  ],
-  "uiDirection": "LTR for English, RTL for Arabic",
-  "backgroundAsset": "src/DayZUM.V5/Assets/Economy_Skyline_Background.jpg",
-  "navigation": [
-    "Overview",
-    "Server Control",
-    "Mod Library",
-    "Economy Center",
-    "Update Center",
-    "Diagnostics",
-    "Time Machine",
-    "Settings"
-  ],
-  "removedFeatures": [
-    "Scheduled Restart",
-    "Recovery Vault"
-  ],
-  "economyCenter": "Local CE XML scanner/editor with percentage preview; applies changes only after explicit confirmation and while server is stopped.",
-  "updateCenter": "HTTPS manifest feed with bounded package download and SHA-256 verification; feed must be configured by the user.",
-  "diagnostics": "Simple findings by default, technical details behind an advanced disclosure, and limited safe one-click repair.",
-  "modLibrary": "Read-only DayZ Steamworks subscription enumeration through local ISteamUGC API with App ID verification, merged with local Workshop downloads, Steam manifest state, public titles/previews, and server-registration status; local-only fallback when Steam is unavailable.",
   "staticVerification": {
     "windowsBuildPerformed": false,
-    "wpfRuntimeTestPerformed": false,
-    "steamDayzRconRuntimeTestPerformed": false,
-    "note": "Source checks are separate from Windows build, WPF runtime and live DayZ/Steam/BattlEye tests. These runtime validations must be performed on Windows 11."
+    "wpfRuntimeTestPerformed": false
   },
-  "knownLimitations": [
-    "An update HTTPS feed URL and published release package must be configured before automatic updates can discover releases.",
-    "Windows .NET SDK 10 build, PowerShell checks, WPF interaction and live DayZ tests are not claimed until run on the target Windows machine.",
-    "Native Steamworks subscription enumeration requires Steam running under the same Windows user and DayZ client closed; otherwise the Mod Library falls back to locally downloaded Workshop folders."
-  ],
   "schemaVersion": 1,
-  "projectVersion": "5.1.1.0",
-  "generatedUtc": "2026-12-25T10:48:42.062698+00:00",
+  "projectVersion": "5.1.1.1",
+  "generatedUtc": "2026-12-25T11:14:26.733123+00:00",
   "fileCount": 129,
   "sourceFileCount": 129,
-  "staticCheckCount": 379,
+  "staticCheckCount": 381,
   "files": [
     "src/DayZUM.V5/App.xaml",
     "src/DayZUM.V5/App.xaml.cs",
@@ -202,8 +163,8 @@
     },
     {
       "path": "src/DayZUM.V5/DayZUM.V5.csproj",
-      "bytes": 1543,
-      "sha256": "03a30f4efd0723f70eeb9e0a9ebd8ba314da566b68c4eda6eb908c002283e403"
+      "bytes": 1546,
+      "sha256": "82cb4ae5885a7de08c540322a0787f5a2b22b9117f7c8e568116e4b45b318701"
     },
     {
       "path": "src/DayZUM.V5/GlobalUsings.cs",
@@ -388,7 +349,7 @@
     {
       "path": "src/DayZUM.V5/Services/UpdateService.cs",
       "bytes": 16535,
-      "sha256": "9593a01ce77aa6495fc568ca5ad35875672524fef6f5f637b92ddd9d5d9a6104"
+      "sha256": "9676aac0340700060fdb545d8d46922bc47972eb12bae0c71506cd559797c2cd"
     },
     {
       "path": "src/DayZUM.V5/Services/WorkshopLibraryService.cs",
@@ -442,8 +403,8 @@
     },
     {
       "path": "src/DayZUM.V5/ViewModels/ModCenterPageViewModel.cs",
-      "bytes": 36410,
-      "sha256": "88c524323b1083335c6ed53edf3f1c25ea76c57559de2d64f75f6642d6798faf"
+      "bytes": 37421,
+      "sha256": "bb97209b17a3f98abe9903c58961a409f528c1811fff00939cf109a55655922b"
     },
     {
       "path": "src/DayZUM.V5/ViewModels/NavigationErrorPageViewModel.cs",
@@ -522,8 +483,8 @@
     },
     {
       "path": "src/DayZUM.V5/Views/ModCenterView.xaml",
-      "bytes": 18256,
-      "sha256": "695d67365bd6af20036fa50c95fb842248d8a51723473ad94f811929549e9cdf"
+      "bytes": 23359,
+      "sha256": "aab6dee785bde531035c3c1a145b4d47cbf273375460f1124b3a17abc9a64800"
     },
     {
       "path": "src/DayZUM.V5/Views/ModCenterView.xaml.cs",
@@ -672,18 +633,18 @@
     },
     {
       "path": "Tests/verify_source.py",
-      "bytes": 108587,
-      "sha256": "b619d361c85fd412db3575c7b46f60fec5637fd8d0d0e6a068f62d4b638b0acb"
+      "bytes": 109489,
+      "sha256": "a93733509fcf6ca062923c04fc63792eb80d5cc7eac4dcd46d2d99791169f926"
     },
     {
       "path": "Scripts/Check-Source.ps1",
       "bytes": 6467,
-      "sha256": "7e92ce5e409cfcb629f9539500ee91182bd14a4d2030155cbdd9d1ce445c0614"
+      "sha256": "7ffa59afcfb465dc3982e2c23b4e1ce1c0fc5619aaabd6ae79bc3d5916722231"
     },
     {
       "path": "Scripts/Generate-SourceManifest.py",
       "bytes": 2661,
-      "sha256": "68dad0c5c356c57f2f0d92febcb0625342fee33bbcd13ac183d7f90b604e80f8"
+      "sha256": "76e57b97b71be33cb9d00bfae7639ef52a3659bc06efebb9b13d88f91185a557"
     },
     {
       "path": "Scripts/Publish-WinX64.ps1",
@@ -777,8 +738,8 @@
     },
     {
       "path": "Docs/UPDATE_FEED_FORMAT.md",
-      "bytes": 1606,
-      "sha256": "7f4f8b0ab204757ffa64f284cad0088cb3866a2c47e1111a6fd7cfeaa6ddd0d6"
+      "bytes": 1609,
+      "sha256": "723bde081401386658cc8b7e7c5c9883d57435e5798046dba34b688b27bf7cf8"
     },
     {
       "path": "Docs/V5.1_HOTFIX_01_AR.md",

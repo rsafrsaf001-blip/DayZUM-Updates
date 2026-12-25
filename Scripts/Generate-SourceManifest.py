@@ -57,7 +57,7 @@ if verify_script.exists():
 manifest = {
     **existing,
     "schemaVersion": 1,
-    "projectVersion": "5.1.1.0",
+    "projectVersion": "5.1.1.1",
     "generatedUtc": datetime.now(timezone.utc).isoformat(),
     "fileCount": len(files),
     "sourceFileCount": len(files),

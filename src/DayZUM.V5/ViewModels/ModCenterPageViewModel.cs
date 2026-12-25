@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Net.Http;
 using System.Windows;
@@ -40,8 +40,10 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
         _configuration = configuration;
         _server = server;
         PropertyChangedEventManager.AddHandler(LocalizationManager.Instance, LocalizationChanged, nameof(LocalizationManager.Language));
-        WorkshopItemsView = CollectionViewSource.GetDefaultView(WorkshopItems);
-        WorkshopItemsView.Filter = FilterWorkshopItem;
+        WorkshopCatalogView = new CollectionViewSource { Source = WorkshopItems }.View;
+        WorkshopCatalogView.Filter = FilterWorkshopCatalogItem;
+        ModLibraryView = new CollectionViewSource { Source = WorkshopItems }.View;
+        ModLibraryView.Filter = FilterModLibraryItem;
         ScanCommand = new AsyncRelayCommand(ScanAsync, () => !IsBusy);
         DiscoverCommand = new AsyncRelayCommand(DiscoverAsync, () => !IsBusy);
         RefreshLibraryCommand = new AsyncRelayCommand(RefreshLibraryAsync, () => !IsBusy);
@@ -56,7 +58,8 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
     public ObservableCollection<WorkshopLibraryItem> WorkshopItems { get; } = new();
     public ObservableCollection<string> UnregisteredFolders { get; } = new();
     public ObservableCollection<ModFinding> Findings { get; } = new();
-    public ICollectionView WorkshopItemsView { get; }
+    public ICollectionView WorkshopCatalogView { get; }
+    public ICollectionView ModLibraryView { get; }
     public ICommand ScanCommand { get; }
     public ICommand DiscoverCommand { get; }
     public ICommand RefreshLibraryCommand { get; }
@@ -73,8 +76,9 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
         set
         {
             if (!SetProperty(ref _searchText, value ?? string.Empty)) return;
-            WorkshopItemsView.Refresh();
-            if (SelectedWorkshopItem is not null && !FilterWorkshopItem(SelectedWorkshopItem))
+            WorkshopCatalogView.Refresh();
+            ModLibraryView.Refresh();
+            if (SelectedWorkshopItem is not null && !FilterAnyVisibleWorkshopItem(SelectedWorkshopItem))
                 SelectedWorkshopItem = null;
         }
     }
@@ -96,6 +100,8 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
     public bool CanRemoveSelectedMod => !IsBusy && !IsServerRunning && SelectedWorkshopItem is { IsRegistered: true };
     public string SelectedWorkshopActionHint => BuildSelectedWorkshopActionHint();
     public int WorkshopItemCount => WorkshopItems.Count;
+    public int WorkshopCatalogCount => WorkshopItems.Count(x => !x.IsRegistered);
+    public int ModLibraryCount => WorkshopItems.Count(x => x.IsRegistered);
     public int SubscribedWorkshopItemCount => WorkshopItems.Count(x => x.IsSubscribed);
     public int DownloadedWorkshopItemCount => WorkshopItems.Count(x => x.IsDownloaded);
     public int RegisteredWorkshopItemCount => WorkshopItems.Count(x => x.IsRegistered);
@@ -136,15 +142,21 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
         base.Dispose();
     }
 
-    private bool FilterWorkshopItem(object value)
-    {
-        if (value is not WorkshopLibraryItem item) return false;
-        if (string.IsNullOrWhiteSpace(SearchText)) return true;
-        return item.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-            || item.WorkshopId.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-            || item.RegistrationState.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
-            || item.LocalState.Contains(SearchText, StringComparison.OrdinalIgnoreCase);
-    }
+    private bool FilterAnyVisibleWorkshopItem(WorkshopLibraryItem item) =>
+        MatchesWorkshopSearch(item);
+
+    private bool FilterWorkshopCatalogItem(object value) =>
+        value is WorkshopLibraryItem item && !item.IsRegistered && MatchesWorkshopSearch(item);
+
+    private bool FilterModLibraryItem(object value) =>
+        value is WorkshopLibraryItem item && item.IsRegistered && MatchesWorkshopSearch(item);
+
+    private bool MatchesWorkshopSearch(WorkshopLibraryItem item) =>
+        string.IsNullOrWhiteSpace(SearchText)
+        || item.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+        || item.WorkshopId.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+        || item.RegistrationState.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+        || item.LocalState.Contains(SearchText, StringComparison.OrdinalIgnoreCase);
 
     private async Task RefreshLibraryAsync()
     {
@@ -190,7 +202,8 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
                 ? null
                 : WorkshopItems.FirstOrDefault(x => string.Equals(x.WorkshopId, selectedWorkshopId, StringComparison.Ordinal));
             NotifyWorkshopCounts();
-            WorkshopItemsView.Refresh();
+            WorkshopCatalogView.Refresh();
+            ModLibraryView.Refresh();
 
             if (WorkshopItems.Count == 0)
             {
@@ -211,7 +224,8 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
                 if (details.TryGetValue(item.WorkshopId, out var detail) && !string.IsNullOrWhiteSpace(detail.Title))
                     ReplaceWorkshopItem(index, item with { Name = detail.Title });
             }
-            WorkshopItemsView.Refresh();
+            WorkshopCatalogView.Refresh();
+            ModLibraryView.Refresh();
 
             var imageTasks = WorkshopItems.Take(160).Select(async item =>
             {
@@ -230,7 +244,8 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
                     if (string.Equals(WorkshopItems[i].WorkshopId, image.WorkshopId, StringComparison.Ordinal)) { index = i; break; }
                 if (index >= 0) ReplaceWorkshopItem(index, WorkshopItems[index] with { PreviewImagePath = image.Path! });
             }
-            WorkshopItemsView.Refresh();
+            WorkshopCatalogView.Refresh();
+            ModLibraryView.Refresh();
             NotifyWorkshopCounts();
             _status = BuildWorkshopStatus(steam, localItems.Count, registeredIds.Count);
             if (merged.Count >= 1000)
@@ -263,6 +278,8 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
         OnPropertyChanged(nameof(SubscribedWorkshopItemCount));
         OnPropertyChanged(nameof(DownloadedWorkshopItemCount));
         OnPropertyChanged(nameof(RegisteredWorkshopItemCount));
+        OnPropertyChanged(nameof(WorkshopCatalogCount));
+        OnPropertyChanged(nameof(ModLibraryCount));
     }
 
     private static string BuildWorkshopLoadingStatus(SteamSubscriptionResult steam, int total, int downloaded)
@@ -627,7 +644,8 @@ public sealed class ModCenterPageViewModel : FeaturePageViewModel
             break;
         }
         NotifyWorkshopCounts();
-        WorkshopItemsView.Refresh();
+        WorkshopCatalogView.Refresh();
+        ModLibraryView.Refresh();
         RaiseManagementCommandStates();
     }
 

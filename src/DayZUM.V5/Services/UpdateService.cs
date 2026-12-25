@@ -16,7 +16,7 @@ public sealed record UpdateCheckResult(bool Success, bool UpdateAvailable, strin
 public sealed class UpdateService
 {
     public const string DefaultFeedUrl = "https://raw.githubusercontent.com/rsafrsaf001-blip/DayZUM-Updates/main/update.json";
-    public static string CurrentVersion => typeof(UpdateService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.0";
+    public static string CurrentVersion => typeof(UpdateService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.1";
     public const string MainExecutableName = "DayZ Ultimate Manager V5.exe";
     private const long MaxManifestBytes = 256 * 1024;
     private const long MaxPackageBytes = 250L * 1024 * 1024;
