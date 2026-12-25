@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -11,6 +11,7 @@
   <ItemGroup>
     <Compile Include="../../src/DayZUM.V5/Models/ObservableObject.cs" Link="Production/ObservableObject.cs" />
     <Compile Include="../../src/DayZUM.V5/Models/AppSettings.cs" Link="Production/AppSettings.cs" />
+    <Compile Include="../../src/DayZUM.V5/Models/UpdateFeedDefaults.cs" Link="Production/UpdateFeedDefaults.cs" />
     <Compile Include="../../src/DayZUM.V5/Services/TimeMachineService.cs" Link="Production/TimeMachineService.cs" />
     <Compile Include="../../src/DayZUM.V5/Services/SafeModeService.cs" Link="Production/SafeModeService.cs" />
     <Compile Include="../../src/DayZUM.V5/Services/HealthScoreService.cs" Link="Production/HealthScoreService.cs" />

@@ -39,8 +39,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-python Scripts\Generate-SourceManifest.py
-if errorlevel 1 goto :failed
+echo [VERIFY] Checking the committed source manifest (read-only)...
 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File Scripts\Check-Source.ps1
 if errorlevel 1 goto :failed

@@ -53,7 +53,7 @@ public sealed class TimeMachineService
             {
                 CreatedAt = created,
                 Reason = safeReason,
-                ProductVersion = "5.0.0-dev.0.6-phase1-remaining",
+                ProductVersion = typeof(TimeMachineService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.1",
                 Files = new List<SnapshotFileInfo>(),
                 Skipped = new List<SnapshotSkippedFile>()
             };

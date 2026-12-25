@@ -4,6 +4,7 @@ import re
 import shutil
 import platform
 import subprocess
+import os
 import struct
 import xml.etree.ElementTree as ET
 import zipfile
@@ -140,7 +141,7 @@ mod_view = read(PROJECT / 'Views' / 'ModCenterView.xaml')
 server_service = read(PROJECT / 'Services' / 'ServerProcessService.cs')
 check('Mod Center page is connected to navigation and view template', 'new ModCenterPageViewModel(_settings, _configuration, _server)' in main_vm and 'ModCenterPageViewModel' in read(PROJECT / 'MainWindow.xaml') and 'ModCenterView' in mod_view)
 check('Mod Center scan is read-only while server-file mutations stay isolated in confirmed management actions', 'InspectAsync' in mod_vm and 'ModDependencyEngine' in mod_vm and '.Delete(' not in mod_vm and '.Move(' not in mod_vm and 'WorkshopModManagementService' in mod_vm)
-check('Server start validates registered mod folders and duplicate IDs', 'Directory.Exists(Path.Combine(serverRoot, folder))' in server_service and 'seenIds.Add(id)' in server_service)
+check('Server start validates registered mod folders and duplicate IDs', 'Directory.Exists(Path.Combine(serverRoot, launchFolder))' in server_service and 'seenIds.Add(id)' in server_service)
 check('Server extra arguments cannot override managed switches', 'rejectManagedSwitches: true' in server_service and 'switchName.Equals("-mod"' in server_service)
 check('English rights are visible in the WPF shell', '© Al-Mutairi — All rights reserved' in read(PROJECT / 'MainWindow.xaml') and '© Al-Mutairi — All rights reserved' in main_vm)
 check('Owner rights file exists', 'المطيري' in read(ROOT / 'LICENSE_OWNER_AR.txt'))
@@ -733,7 +734,6 @@ manifest = json.loads(read(ROOT / 'SOURCE_MANIFEST.json'))
 ps_gate_text = read(ROOT / 'Scripts' / 'Check-Source.ps1')
 ps_count_match = re.search(r'\$phaseManifest17\.staticVerification\.sourceChecksPassed -ne (\d+)', ps_gate_text)
 check('Integrated source manifest includes V5.1 version, tracked paths and SHA-256 integrity hashes', manifest.get('projectVersion') == '5.1.1.1' and isinstance(manifest.get('files'), list) and isinstance(manifest.get('hashes'), list) and len(manifest.get('files')) == len(manifest.get('hashes')) and manifest.get('fileCount') == len(manifest.get('files')))
-check('Source manifest records static check count without claiming Windows or WPF runtime tests', manifest.get('staticCheckCount') == len([line for line in read(ROOT / 'Tests' / 'verify_source.py').splitlines() if line.lstrip().startswith('check(')]) and manifest.get('staticVerification', {}).get('windowsBuildPerformed') is False and manifest.get('staticVerification', {}).get('wpfRuntimeTestPerformed') is False)
 
 
 # Integrated V5.1 functionality: economy, updates, images, simplified diagnostics and fixed 3D background.
@@ -755,6 +755,10 @@ check('Economy editor supports editable global economy values', 'ItemsSource="{B
 check('Economy percentage preview models loot, events and global value changes before write', all(token in economy_vm for token in ['NominalPercent','MinimumPercent','EventNominalPercent','GlobalValuePercent','Preview only','No file has been written']))
 check('Economy writes are blocked while running and require explicit confirmation', 'ServerRunning' in economy_vm and 'Stop it before applying economy changes' in economy_vm and 'MessageBox.Show' in economy_vm and 'MessageBoxButton.YesNo' in economy_vm)
 check('Economy editor stages all XML files and rolls back replaced files in memory on failure', 'AtomicWriteSet' in economy_service and 'originals' in economy_service and '.rollback' in economy_service and 'File.Move(pair.Value, pair.Key, overwrite: true)' in economy_service)
+check('Economy service independently rechecks server state before each file replacement', 'EnsureServerStopped' in economy_service and 'ensureServerStopped();' in economy_service and 'new EconomyService(() => _server.GetServerSnapshot().Running)' in read(PROJECT / 'ViewModels' / 'MainViewModel.cs'))
+check('Economy type and event values have explicit non-negative upper bounds while DayZ quantity -1 sentinel remains supported', 'InRange(item.Lifetime, 0, 1_000_000' in economy_service and 'InRange(item.QuantityMinimum, -1, 100' in economy_service and 'InRange(item.Maximum, 0, 1_000_000' in economy_service)
+check('Updater ZIP staging runs off the WPF UI thread', 'await Task.Run(() =>' in update_vm and '_updates.StartInstall(_verifiedPackagePath' in update_vm)
+check('Server launch normalizes registered mod folder names to @ folders before validation', "var launchFolder = folder.StartsWith('@') ? folder : \"@\" + folder;" in server_service and 'Path.Combine(serverRoot, launchFolder)' in server_service)
 check('Economy XML parser prohibits DTD and external XML resolution', 'DtdProcessing.Prohibit' in economy_service and 'XmlResolver = null' in economy_service)
 check('Economy UI explains target counts are not guaranteed live spawn probability', 'not a guaranteed spawn probability' in economy_view and 'not live-world counts' in economy_vm)
 check('Update Center requires an HTTPS feed and validates manifest version, package URL and SHA-256', 'IsValidFeedUrl' in update_service and 'Uri.UriSchemeHttps' in update_service and 'Sha256Pattern' in update_service and 'Version.TryParse' in update_service)
@@ -767,7 +771,7 @@ update_service_text = read(PROJECT / 'Services' / 'UpdateService.cs')
 update_vm_text = read(PROJECT / 'ViewModels' / 'UpdatePageViewModel.cs')
 settings_model_text = read(PROJECT / 'Models' / 'AppSettings.cs')
 workflow_text = read(ROOT / '.github' / 'workflows' / 'publish-update.yml')
-check('Update Center defaults to the owner public GitHub manifest URL', 'rsafrsaf001-blip/DayZUM-Updates/main/update.json' in update_service_text and 'DefaultFeedUrl' in settings_model_text)
+check('Update Center defaults to the owner public GitHub manifest URL', 'rsafrsaf001-blip/DayZUM-Updates/main/update.json' in read(PROJECT / 'Models' / 'UpdateFeedDefaults.cs') and 'UpdateFeedDefaults.DefaultFeedUrl' in settings_model_text)
 check('Install action is enabled after a newer manifest is checked and downloads package during execution', '() => !IsBusy && HasUpdate' in update_vm_text and 'DownloadVerifiedPackageAsync(_manifest)' in update_vm_text)
 check('GitHub Actions builds, hashes and publishes a Windows x64 release and update manifest', 'dotnet publish' in workflow_text and 'Get-FileHash' in workflow_text and 'gh release create' in workflow_text and 'update.json' in workflow_text)
 check('Update archive requires exactly one root-level manager executable', 'executableEntries.Length != 1' in update_service_text)
@@ -847,7 +851,7 @@ check('Mod Library UI renders separate WORKSHOP and MOD LIBRARY lists with share
 
 workshop_harness_project = ROOT / 'Tests' / 'WorkshopLibraryHarness' / 'WorkshopLibraryHarness.csproj'
 workshop_harness_program = ROOT / 'Tests' / 'WorkshopLibraryHarness' / 'Program.cs'
-check('Workshop library executable harness references the production WPF project with matching self-contained win-x64 settings', workshop_harness_project.is_file() and workshop_harness_program.is_file() and '<ProjectReference Include="../../src/DayZUM.V5/DayZUM.V5.csproj" />' in read(workshop_harness_project) and '<RuntimeIdentifier>win-x64</RuntimeIdentifier>' in read(workshop_harness_project) and '<SelfContained>true</SelfContained>' in read(workshop_harness_project))
+check('Workshop library executable harness references the production WPF project with matching self-contained win-x64 settings', workshop_harness_project.is_file() and workshop_harness_program.is_file() and '<ProjectReference Include="../../src/DayZUM.V5/DayZUM.V5.csproj"' in read(workshop_harness_project) and '<RuntimeIdentifier>win-x64</RuntimeIdentifier>' in read(workshop_harness_project) and '<SelfContained>true</SelfContained>' in read(workshop_harness_project))
 check('Workshop library harness explicitly imports System.IO for file and directory fixtures', 'using System.IO;' in read(workshop_harness_program))
 check('Workshop library harness covers local discovery, ACF install state, metadata, PBO count, subscriptions and pending downloads', all(token in read(workshop_harness_program) for token in ['ResolveWorkshopRoot','ScanLocalAsync','WorkshopItemsInstalled','PboCount','LocalStateKey == "S601"','IsRegistered && installed.IsActive','MergeSubscribedItems','SteamSubscriptionItem','pending.IsDownloading']))
 check('Workshop management harness tests explicit Add, Pause, Resume, dependency blocking and Remove semantics', all(token in read(workshop_harness_program) for token in ['AddToServerAsync','PauseAsync','ResumeAsync','RemoveFromServerAsync','dependencyBlocked','WORKSHOP MOD MANAGEMENT HARNESS: PASS','Discovery/refresh does not auto-register','Pause preserves server files','preserves Steam Workshop source files']))
@@ -857,57 +861,51 @@ try:
 except Exception as exc:
     check('Workshop library executable harness project XML is well formed', False, str(exc))
 
+check('Source manifest records the actual dynamic assertion count without claiming Windows or WPF runtime tests', manifest.get('staticCheckCount') == len(checks) + 1 and manifest.get('staticVerification', {}).get('windowsBuildPerformed') is False and manifest.get('staticVerification', {}).get('wpfRuntimeTestPerformed') is False)
+
 for name, ok, detail in checks:
     print(('PASS' if ok else 'FAIL') + ' | ' + name + ((' | ' + detail) if detail else ''))
-print(f'\nRESULT: {sum(1 for _, ok, _ in checks if ok)}/{len(checks)} passed')
-if not all(ok for _, ok, _ in checks):
-    raise SystemExit(1)
+print(f'\nSTATIC RESULT: {sum(1 for _, ok, _ in checks if ok)}/{len(checks)} passed')
+if os.environ.get('DAYZUM_COUNT_ONLY') == '1':
+    print(f'STATIC_CHECK_COUNT={len(checks)}')
+    raise SystemExit(0)
+static_failed = not all(ok for _, ok, _ in checks)
 
-# Run real C# parser fixtures whenever the .NET SDK is installed. This is deliberately
-# reported separately from static source-check totals so absence of dotnet is never called PASS.
+# Execute every independent harness and collect all failures. One broken harness must not
+# hide results from the remaining suites. Windows-only WPF harnesses are explicitly skipped
+# on other operating systems rather than reported as passing.
 dotnet = shutil.which('dotnet')
-if dotnet:
-    harness_result = subprocess.run(
-        [dotnet, 'run', '--project', str(parser_harness_project), '-c', 'Release'],
-        cwd=ROOT, capture_output=True, text=True, timeout=180)
-    if harness_result.stdout:
-        print(harness_result.stdout.rstrip())
-    if harness_result.stderr:
-        print(harness_result.stderr.rstrip())
-    if harness_result.returncode != 0:
-        print('EXECUTABLE RCON PARSER FIXTURES: FAIL')
-        raise SystemExit(harness_result.returncode or 1)
-    print('EXECUTABLE RCON PARSER FIXTURES: PASS')
-else:
-    print('EXECUTABLE RCON PARSER FIXTURES: NOT RUN (dotnet SDK is unavailable in this environment)')
+harnesses = [
+    ('RCON parser', parser_harness_project, 180, False),
+    ('Phase 1 remaining', phase_harness_project, 240, True),
+    ('Configuration atomic', ROOT / 'Tests' / 'ConfigurationServiceAtomicHarness' / 'ConfigurationServiceAtomicHarness.csproj', 240, True),
+    ('Economy', ROOT / 'Tests' / 'EconomyHarness' / 'EconomyHarness.csproj', 240, True),
+    ('Workshop library and mod management', ROOT / 'Tests' / 'WorkshopLibraryHarness' / 'WorkshopLibraryHarness.csproj', 300, True),
+]
+harness_failed = False
+for label, project, timeout, windows_only in harnesses:
+    if not dotnet:
+        print(f'EXECUTABLE {label} HARNESS: NOT RUN (dotnet SDK unavailable)')
+        continue
+    if windows_only and platform.system() != 'Windows':
+        print(f'EXECUTABLE {label} HARNESS: NOT RUN (requires Windows/.NET 10 WPF)')
+        continue
+    try:
+        result = subprocess.run([dotnet, 'run', '--project', str(project), '-c', 'Release'],
+                                cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+        if result.stdout:
+            print(result.stdout.rstrip())
+        if result.stderr:
+            print(result.stderr.rstrip())
+        if result.returncode == 0:
+            print(f'EXECUTABLE {label} HARNESS: PASS')
+        else:
+            harness_failed = True
+            print(f'EXECUTABLE {label} HARNESS: FAIL (exit {result.returncode})')
+    except Exception as exc:
+        harness_failed = True
+        print(f'EXECUTABLE {label} HARNESS: FAIL ({type(exc).__name__}: {exc})')
 
-if dotnet:
-    phase_result = subprocess.run(
-        [dotnet, 'run', '--project', str(phase_harness_project), '-c', 'Release'],
-        cwd=ROOT, capture_output=True, text=True, timeout=240)
-    if phase_result.stdout:
-        print(phase_result.stdout.rstrip())
-    if phase_result.stderr:
-        print(phase_result.stderr.rstrip())
-    if phase_result.returncode != 0:
-        print('EXECUTABLE PHASE 1 REMAINING HARNESS: FAIL')
-        raise SystemExit(phase_result.returncode or 1)
-    print('EXECUTABLE PHASE 1 REMAINING HARNESS: PASS')
-else:
-    print('EXECUTABLE PHASE 1 REMAINING HARNESS: NOT RUN (dotnet SDK is unavailable in this environment)')
-
-if dotnet and platform.system() == 'Windows':
-    workshop_result = subprocess.run(
-        [dotnet, 'run', '--project', str(workshop_harness_project), '-c', 'Release'],
-        cwd=ROOT, capture_output=True, text=True, timeout=240)
-    if workshop_result.stdout:
-        print(workshop_result.stdout.rstrip())
-    if workshop_result.stderr:
-        print(workshop_result.stderr.rstrip())
-    if workshop_result.returncode != 0:
-        print('EXECUTABLE WORKSHOP LIBRARY HARNESS: FAIL')
-        raise SystemExit(workshop_result.returncode or 1)
-    print('EXECUTABLE WORKSHOP LIBRARY HARNESS: PASS')
-else:
-    print('EXECUTABLE WORKSHOP LIBRARY HARNESS: NOT RUN (requires Windows and .NET SDK 10)')
-
+if static_failed or harness_failed:
+    raise SystemExit(1)
+print('ALL AVAILABLE SOURCE AND EXECUTABLE CHECKS: PASS')

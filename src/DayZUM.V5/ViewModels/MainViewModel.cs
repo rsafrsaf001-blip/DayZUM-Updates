@@ -35,7 +35,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         _server = server;
         _intelligence = new LocalIntelligenceService(settings, server);
         _dailyMaintenanceScheduler = new DailyMaintenanceScheduler(settings, configuration, _intelligence);
-        _economyService = new EconomyService();
+        _economyService = new EconomyService(() => _server.GetServerSnapshot().Running);
         _updateService = new UpdateService();
         _timeMachineService = new TimeMachineService(configuration.SettingsPath);
         _safeModeService = new SafeModeService();

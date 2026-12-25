@@ -94,12 +94,17 @@ public sealed class UpdatePageViewModel : FeaturePageViewModel
         try
         {
             _verifiedPackagePath = await _updates.DownloadVerifiedPackageAsync(_manifest);
-            if (!_updates.StartInstall(_verifiedPackagePath, out var message))
+            var installResult = await Task.Run(() =>
             {
-                Status = message;
+                var success = _updates.StartInstall(_verifiedPackagePath, out var installMessage);
+                return (success, installMessage);
+            });
+            if (!installResult.success)
+            {
+                Status = installResult.installMessage;
                 return;
             }
-            Status = message;
+            Status = installResult.installMessage;
             Application.Current?.Shutdown();
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or UnauthorizedAccessException)

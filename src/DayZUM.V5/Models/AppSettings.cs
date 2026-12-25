@@ -13,7 +13,7 @@ public sealed class AppSettings : ObservableObject
     private string _clientExecutablePath = "";
     private string _clientArguments = "";
     private string _serverExtraArguments = "";
-    private string _updateFeedUrl = DayZUM.V5.Services.UpdateService.DefaultFeedUrl;
+    private string _updateFeedUrl = UpdateFeedDefaults.DefaultFeedUrl;
     private const string LocalRconHost = "127.0.0.1";
     private string _rconHost = LocalRconHost;
     private int _serverPort = 2302;
@@ -64,9 +64,9 @@ public sealed class AppSettings : ObservableObject
     {
         if (SchemaVersion <= 0) SchemaVersion = 1;
         Language = string.Equals(Language, "ar-SA", StringComparison.OrdinalIgnoreCase) || string.Equals(Language, "ar", StringComparison.OrdinalIgnoreCase) ? "ar-SA" : "en-US";
-        if (string.IsNullOrWhiteSpace(UpdateFeedUrl)) UpdateFeedUrl = DayZUM.V5.Services.UpdateService.DefaultFeedUrl;
+        if (string.IsNullOrWhiteSpace(UpdateFeedUrl)) UpdateFeedUrl = UpdateFeedDefaults.DefaultFeedUrl;
         if (!Uri.TryCreate(UpdateFeedUrl, UriKind.Absolute, out var updateUri) || updateUri.Scheme != Uri.UriSchemeHttps || !string.IsNullOrEmpty(updateUri.UserInfo))
-            UpdateFeedUrl = DayZUM.V5.Services.UpdateService.DefaultFeedUrl;
+            UpdateFeedUrl = UpdateFeedDefaults.DefaultFeedUrl;
         ServerConfigFile = string.IsNullOrWhiteSpace(ServerConfigFile) ? "serverDZ.cfg" : ServerConfigFile;
         RconHost = LocalRconHost;
         RconRefreshIntervalSeconds = Math.Clamp(RconRefreshIntervalSeconds, 5, 60);

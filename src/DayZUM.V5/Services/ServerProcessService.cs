@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Net.Sockets;
 using DayZUM.V5.Models;
@@ -230,11 +230,12 @@ public sealed class ServerProcessService
                 throw new FormatException($"Invalid Workshop ID in mod registration: {mod.Name}.");
             if (!IsSafeFolder(folder))
                 throw new FormatException($"Unsafe mod folder name: {folder}.");
-            if (!seenIds.Add(id) || !seenFolders.Add(folder))
+            var launchFolder = folder.StartsWith('@') ? folder : "@" + folder;
+            if (!seenIds.Add(id) || !seenFolders.Add(launchFolder))
                 throw new FormatException($"Duplicate mod registration: {mod.Name} [{id}].");
-            if (!Directory.Exists(Path.Combine(serverRoot, folder)))
-                throw new DirectoryNotFoundException($"The active mod folder does not exist inside the server directory: {folder}. Launch was stopped. Correct the registration first.");
-            activeFolders.Add(folder.StartsWith('@') ? folder : "@" + folder);
+            if (!Directory.Exists(Path.Combine(serverRoot, launchFolder)))
+                throw new DirectoryNotFoundException($"The active mod folder does not exist inside the server directory: {launchFolder}. Launch was stopped. Correct the registration first.");
+            activeFolders.Add(launchFolder);
         }
         if (activeFolders.Count > 0) info.ArgumentList.Add("-mod=" + string.Join(";", activeFolders));
         AddParsedArguments(info, _settings.ServerExtraArguments, rejectManagedSwitches: true);

@@ -16,6 +16,10 @@ public sealed class EconomyService
     private static readonly string[] TypeFieldOrder = ["nominal", "min", "lifetime", "restock", "quantmin", "quantmax", "cost", "flags", "category", "usage", "value", "tag"];
     private static readonly string[] EventFieldOrder = ["nominal", "min", "max", "lifetime", "restock", "saferadius", "distanceradius", "cleanupradius", "flags", "position", "limit", "active", "children"];
 
+    private readonly Func<bool>? _serverRunning;
+
+    public EconomyService(Func<bool>? serverRunning = null) => _serverRunning = serverRunning;
+
     private sealed record SourceFile(string Path, string Kind, bool IsCustom);
 
     public string? FindDatabaseDirectory(string serverExecutablePath, string serverConfigPath)
@@ -196,6 +200,7 @@ public sealed class EconomyService
         var changedEvents = eventEntries.Where(x => x.IsModified).ToArray();
         var changedGlobals = globalEntries.Where(x => x.IsModified).ToArray();
         if (changedTypes.Length + changedEvents.Length + changedGlobals.Length == 0) return;
+        EnsureServerStopped();
         Validate(changedTypes, changedEvents, changedGlobals);
 
         var documents = new Dictionary<string, XDocument>(StringComparer.OrdinalIgnoreCase);
@@ -229,18 +234,40 @@ public sealed class EconomyService
             element.SetAttributeValue("value", item.Value.ToString(CultureInfo.InvariantCulture));
         }
 
-        AtomicWriteSet(documents);
+        AtomicWriteSet(documents, EnsureServerStopped);
+    }
+
+    private void EnsureServerStopped()
+    {
+        if (_serverRunning?.Invoke() == true)
+            throw new InvalidOperationException("Economy changes are blocked while the DayZ server is running. Stop the server and scan again.");
     }
 
     private static void Validate(EconomyTypeEntry[] types, EconomyEventEntry[] events, EconomyGlobalEntry[] globals)
     {
+        static void InRange(int value, int minimum, int maximum, string field, string name)
+        {
+            if (value < minimum || value > maximum)
+                throw new InvalidDataException($"{field} is outside the supported range for {name}.");
+        }
         foreach (var item in types)
         {
+            InRange(item.Nominal, 0, 1_000_000, "Nominal", item.Name);
+            InRange(item.Minimum, 0, 1_000_000, "Minimum", item.Name);
+            InRange(item.Lifetime, 0, 1_000_000, "Lifetime", item.Name);
+            InRange(item.Restock, 0, 1_000_000, "Restock", item.Name);
+            InRange(item.QuantityMinimum, -1, 100, "Quantity minimum", item.Name);
+            InRange(item.QuantityMaximum, -1, 100, "Quantity maximum", item.Name);
             if (item.Minimum > item.Nominal && item.Nominal != 0) throw new InvalidDataException($"Minimum count cannot exceed nominal for {item.Name}.");
             if (item.QuantityMinimum > item.QuantityMaximum && item.QuantityMaximum >= 0) throw new InvalidDataException($"Quantity minimum cannot exceed maximum for {item.Name}.");
         }
         foreach (var item in events)
         {
+            InRange(item.Nominal, 0, 1_000_000, "Event nominal", item.Name);
+            InRange(item.Minimum, 0, 1_000_000, "Event minimum", item.Name);
+            InRange(item.Maximum, 0, 1_000_000, "Event maximum", item.Name);
+            InRange(item.Lifetime, 0, 1_000_000, "Event lifetime", item.Name);
+            InRange(item.Restock, 0, 1_000_000, "Event restock", item.Name);
             if (item.Minimum > item.Maximum) throw new InvalidDataException($"Event minimum cannot exceed maximum for {item.Name}.");
             if (item.Nominal > item.Maximum) throw new InvalidDataException($"Event nominal cannot exceed maximum for {item.Name}.");
         }
@@ -256,7 +283,7 @@ public sealed class EconomyService
         return XDocument.Load(reader, LoadOptions.PreserveWhitespace | LoadOptions.SetLineInfo);
     }
 
-    private static void AtomicWriteSet(IReadOnlyDictionary<string, XDocument> documents)
+    private static void AtomicWriteSet(IReadOnlyDictionary<string, XDocument> documents, Action ensureServerStopped)
     {
         var originals = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
         var staged = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -274,6 +301,7 @@ public sealed class EconomyService
             }
             foreach (var pair in staged)
             {
+                ensureServerStopped();
                 File.Move(pair.Value, pair.Key, overwrite: true);
                 replaced.Add(pair.Key);
             }

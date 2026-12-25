@@ -5,7 +5,7 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="28">
             <TextBlock Text="UPDATE CENTER" FontSize="25" FontWeight="Bold"/>
-            <TextBlock Text="Verified program updates. This system never updates DayZ server files, Workshop mods, or world storage."
+            <TextBlock Text="Update packages are checked with SHA-256 before installation. Updates never modify DayZ server files, Workshop mods, or world storage."
                        Foreground="{StaticResource MutedBrush}" Margin="0,6,0,18" TextWrapping="Wrap"/>
             <Border Style="{StaticResource RaisedCardStyle}" Background="#E00B1D2E" Padding="18" Margin="3,0,3,12">
                 <StackPanel>

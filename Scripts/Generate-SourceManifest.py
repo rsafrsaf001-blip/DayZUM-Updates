@@ -2,6 +2,8 @@
 import hashlib
 import json
 import re
+import os
+import subprocess
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -53,7 +55,14 @@ if MANIFEST.exists():
 verify_script = ROOT / "Tests" / "verify_source.py"
 static_check_count = 0
 if verify_script.exists():
-    static_check_count = len(re.findall(r"^\s*check\(", verify_script.read_text(encoding="utf-8"), re.MULTILINE))
+    env = os.environ.copy()
+    env["DAYZUM_COUNT_ONLY"] = "1"
+    result = subprocess.run([os.sys.executable, str(verify_script)], cwd=ROOT, env=env,
+                            capture_output=True, text=True, timeout=120)
+    match = re.search(r"STATIC_CHECK_COUNT=(\d+)", result.stdout)
+    if result.returncode != 0 or not match:
+        raise SystemExit("Could not calculate the executed static assertion count from verify_source.py\n" + result.stdout + result.stderr)
+    static_check_count = int(match.group(1))
 manifest = {
     **existing,
     "schemaVersion": 1,

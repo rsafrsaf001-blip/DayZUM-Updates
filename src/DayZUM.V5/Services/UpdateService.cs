@@ -6,6 +6,7 @@ using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using DayZUM.V5.Models;
 
 namespace DayZUM.V5.Services;
 
@@ -15,7 +16,7 @@ public sealed record UpdateCheckResult(bool Success, bool UpdateAvailable, strin
 /// <summary>HTTPS manifest checker, SHA-256 verified package downloader, and self-update handoff.</summary>
 public sealed class UpdateService
 {
-    public const string DefaultFeedUrl = "https://raw.githubusercontent.com/rsafrsaf001-blip/DayZUM-Updates/main/update.json";
+    public const string DefaultFeedUrl = UpdateFeedDefaults.DefaultFeedUrl;
     public static string CurrentVersion => typeof(UpdateService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.1";
     public const string MainExecutableName = "DayZ Ultimate Manager V5.exe";
     private const long MaxManifestBytes = 256 * 1024;

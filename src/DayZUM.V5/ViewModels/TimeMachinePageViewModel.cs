@@ -199,7 +199,9 @@ public sealed class TimeMachinePageViewModel : ObservableObject
         {
             var running = _server.GetServerSnapshot().Running;
             await _safeMode.MarkLastKnownGoodAsync(_settings, running);
-            Status = "Current manager settings were marked as Last Known Good because the configured DayZ server is currently running. This is a user-confirmed checkpoint, not an automatic health guarantee.";
+            Status = running
+                ? "Current manager settings were marked as Last Known Good while the configured DayZ server was running. This is a user-confirmed checkpoint, not an automatic health guarantee."
+                : "Current manager settings were marked as Last Known Good while the configured DayZ server was stopped. This is a user-confirmed checkpoint, not an automatic health guarantee.";
             OnPropertyChanged(nameof(HasLastKnownGood));
         }
         catch (Exception ex) { Status = "Could not mark Last Known Good: " + SafeUiError(ex); }

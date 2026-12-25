@@ -73,6 +73,7 @@ if (Test-Path -LiteralPath $ManifestPath -PathType Leaf) {
         } else { Pass 'Source manifest schema and version are valid' }
 
         $ManifestPaths = @{}
+        if (@($Manifest.files | Select-Object -Unique).Count -ne @($Manifest.files).Count) { Fail 'Source manifest contains duplicate file entries.' }
         foreach ($Relative in $Manifest.files) {
             $Relative = [string]$Relative
             if ([string]::IsNullOrWhiteSpace($Relative) -or $Relative.Contains('..')) { Fail "Unsafe manifest path: $Relative"; continue }

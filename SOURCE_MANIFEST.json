@@ -5,10 +5,10 @@
   },
   "schemaVersion": 1,
   "projectVersion": "5.1.1.1",
-  "generatedUtc": "2026-12-25T11:14:26.733123+00:00",
-  "fileCount": 129,
-  "sourceFileCount": 129,
-  "staticCheckCount": 381,
+  "generatedUtc": "2026-12-25T11:50:40.017895+00:00",
+  "fileCount": 131,
+  "sourceFileCount": 131,
+  "staticCheckCount": 427,
   "files": [
     "src/DayZUM.V5/App.xaml",
     "src/DayZUM.V5/App.xaml.cs",
@@ -26,6 +26,7 @@
     "src/DayZUM.V5/Models/ModAnalysisModels.cs",
     "src/DayZUM.V5/Models/NavigationItem.cs",
     "src/DayZUM.V5/Models/ObservableObject.cs",
+    "src/DayZUM.V5/Models/UpdateFeedDefaults.cs",
     "src/DayZUM.V5/Models/WorkshopLibraryItem.cs",
     "src/DayZUM.V5/Services/AutomatedInvestigatorService.cs",
     "src/DayZUM.V5/Services/BattlEyeRconClient.cs",
@@ -137,6 +138,7 @@
     "Docs/V5.1_MOD_MANAGEMENT_FIX_AR.md",
     "Docs/V5.1_WORKSHOP_LIBRARY_FIX_AR.md",
     ".github/workflows/publish-update.yml",
+    "README.md",
     "RUN_V5.bat",
     "OPEN_V5.bat"
   ],
@@ -178,8 +180,8 @@
     },
     {
       "path": "src/DayZUM.V5/Localization/LocalizationManager.cs",
-      "bytes": 50437,
-      "sha256": "02c3054d266b78b3f8289c6bffdc38a6f09e8caf9b2c992f62bcb058c6d12933"
+      "bytes": 50378,
+      "sha256": "b6b4e347c50f1c0cdb0f5dea104c746f8476f19f32c432a1faf6e165b5e26db4"
     },
     {
       "path": "src/DayZUM.V5/MainWindow.xaml",
@@ -193,8 +195,8 @@
     },
     {
       "path": "src/DayZUM.V5/Models/AppSettings.cs",
-      "bytes": 10587,
-      "sha256": "4e8ba50b0f8f8a9020c28f72345a79b4cd2e711499b4b99994abec8fa3463920"
+      "bytes": 10545,
+      "sha256": "25893cc7dc160e6fae026a81930b4f7d730ccd12a73cdde44c1d0442ea5ef250"
     },
     {
       "path": "src/DayZUM.V5/Models/EconomyModels.cs",
@@ -220,6 +222,11 @@
       "path": "src/DayZUM.V5/Models/ObservableObject.cs",
       "bytes": 724,
       "sha256": "8952e9a00918d72d92511cde3d575d2265a9f2ac952c57e59986b9c69a1fcb3d"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/UpdateFeedDefaults.cs",
+      "bytes": 295,
+      "sha256": "704ceddc967b5288ae96ae819a225b3bf2f80d8bca79aac3336b7a7de6a925ae"
     },
     {
       "path": "src/DayZUM.V5/Models/WorkshopLibraryItem.cs",
@@ -263,8 +270,8 @@
     },
     {
       "path": "src/DayZUM.V5/Services/EconomyService.cs",
-      "bytes": 22839,
-      "sha256": "e748ed1909fdae89fad8d78e3c3b5d11d6d0c55daebed2075abf7e4a6c9f9012"
+      "bytes": 24454,
+      "sha256": "6254316f2db77072b3a21807ca80696b324dc29e41ecbf4dd144a04f84740b25"
     },
     {
       "path": "src/DayZUM.V5/Services/HealthScoreService.cs",
@@ -328,8 +335,8 @@
     },
     {
       "path": "src/DayZUM.V5/Services/ServerProcessService.cs",
-      "bytes": 18853,
-      "sha256": "9fb23a12268ba58975a79347c8fb0ff1f72cafc5bf3b4fe5e20d04c77150d432"
+      "bytes": 18919,
+      "sha256": "f42ca26172b223470a76cc326258838b74a1dac523c063c29b12e29032ac7375"
     },
     {
       "path": "src/DayZUM.V5/Services/SinglePreviousVersionFileStore.cs",
@@ -343,13 +350,13 @@
     },
     {
       "path": "src/DayZUM.V5/Services/TimeMachineService.cs",
-      "bytes": 57115,
-      "sha256": "bed2dc950e083d9a9001c9a6a8db161d3324ddf655253d609ab23088d101f2b2"
+      "bytes": 57162,
+      "sha256": "0733dd4fcd815c0ecfaeee56904847bca7442609ec47a421b9a331fc6ea7ca88"
     },
     {
       "path": "src/DayZUM.V5/Services/UpdateService.cs",
-      "bytes": 16535,
-      "sha256": "9676aac0340700060fdb545d8d46922bc47972eb12bae0c71506cd559797c2cd"
+      "bytes": 16508,
+      "sha256": "c9483f4539a3465b2e47a9da27a77b09f3f9e7e6c7ead05878ab76a0c335df7e"
     },
     {
       "path": "src/DayZUM.V5/Services/WorkshopLibraryService.cs",
@@ -398,8 +405,8 @@
     },
     {
       "path": "src/DayZUM.V5/ViewModels/MainViewModel.cs",
-      "bytes": 11575,
-      "sha256": "1fd76b029427ff6bb8faa89fbccbfa1db7459bd9a10bfa8e89e34f3c8f49faab"
+      "bytes": 11616,
+      "sha256": "32b807570470b8a92acfe47e0b4a04c33ad60e7d8196b5af2ea22bfd29c9614f"
     },
     {
       "path": "src/DayZUM.V5/ViewModels/ModCenterPageViewModel.cs",
@@ -433,13 +440,13 @@
     },
     {
       "path": "src/DayZUM.V5/ViewModels/TimeMachinePageViewModel.cs",
-      "bytes": 15771,
-      "sha256": "88b7ac52391456ffaa47ad39f9a66b7e0a53d3bec02c29c7ee94c492c1d1e3fa"
+      "bytes": 15980,
+      "sha256": "93548b8ccc103042878a1450464b1d79695c668bf9e67e45bda2174bb1e84428"
     },
     {
       "path": "src/DayZUM.V5/ViewModels/UpdatePageViewModel.cs",
-      "bytes": 5740,
-      "sha256": "8c2568965b4208ad24ddf62d65f4d046b46f230c4c3651b9661ad779a1ffef53"
+      "bytes": 5975,
+      "sha256": "f826e834e730589a92333476ea8172592332e80b6a36c449ea4cb2e78da99e5b"
     },
     {
       "path": "src/DayZUM.V5/Views/AutomatedInvestigatorView.xaml",
@@ -493,8 +500,8 @@
     },
     {
       "path": "src/DayZUM.V5/Views/OperationsStudioView.xaml",
-      "bytes": 13205,
-      "sha256": "69d00d7e70e5755889b7f52d4b78bedf1ec07c1158e945e7b2fe240b97ea2930"
+      "bytes": 13052,
+      "sha256": "314b1c992e974cb5c01d037800dbf6958f586ad52f356983909efe355bd4deb2"
     },
     {
       "path": "src/DayZUM.V5/Views/OperationsStudioView.xaml.cs",
@@ -533,8 +540,8 @@
     },
     {
       "path": "src/DayZUM.V5/Views/UpdateView.xaml",
-      "bytes": 3836,
-      "sha256": "a69e4d8d7d2396b0333633548397ec17f79027ddf7db727a888e37c1cb978b6f"
+      "bytes": 3867,
+      "sha256": "366a912bc1dba363b1ba5b1e801a33d038de3b646d0db25b92c0d5f483565d51"
     },
     {
       "path": "src/DayZUM.V5/Views/UpdateView.xaml.cs",
@@ -563,23 +570,23 @@
     },
     {
       "path": "Tests/ConfigurationServiceAtomicHarness/ConfigurationServiceAtomicHarness.csproj",
-      "bytes": 431,
-      "sha256": "73cac4007f7c1fab8e6960cc1511d9f11afcc0b5c5b5dea8721359164d82b06b"
+      "bytes": 496,
+      "sha256": "c8fd514be9d241b6b15250a6bf8a01eaa83571220275a336cc03b35732eba538"
     },
     {
       "path": "Tests/ConfigurationServiceAtomicHarness/Program.cs",
-      "bytes": 5929,
-      "sha256": "44175af199cc121765d30d5b57219a19bbbd431cc427ed0e5a5063be4259e7f5"
+      "bytes": 5946,
+      "sha256": "91958a88e493f9f20f89dd79cad412f3fafc27e3f54a336fa73561a0dee9e3a1"
     },
     {
       "path": "Tests/EconomyHarness/EconomyHarness.csproj",
-      "bytes": 431,
-      "sha256": "73cac4007f7c1fab8e6960cc1511d9f11afcc0b5c5b5dea8721359164d82b06b"
+      "bytes": 496,
+      "sha256": "c8fd514be9d241b6b15250a6bf8a01eaa83571220275a336cc03b35732eba538"
     },
     {
       "path": "Tests/EconomyHarness/Program.cs",
-      "bytes": 5397,
-      "sha256": "aeff3e8f04e76085b9ac23783dd1c01df6ee726b95dd8a8177a8de04e9f90978"
+      "bytes": 5414,
+      "sha256": "30f296261c3831b0a84f727798e3873366d1b4b5a824365b589f39996903759b"
     },
     {
       "path": "Tests/HOTFIX_01_MANUAL_TESTS_AR.md",
@@ -603,8 +610,8 @@
     },
     {
       "path": "Tests/Phase1RemainingHarness/Phase1RemainingHarness.csproj",
-      "bytes": 2078,
-      "sha256": "d108500cbd9fcca37542216c2578c1275041f7b825dcdbbaf2f03030af61b9f6"
+      "bytes": 2196,
+      "sha256": "00a04aafec7805f28f3123ca91b9e179d83082e1b8e070a5ec5df525e4dbcf85"
     },
     {
       "path": "Tests/Phase1RemainingHarness/Program.cs",
@@ -623,28 +630,28 @@
     },
     {
       "path": "Tests/WorkshopLibraryHarness/Program.cs",
-      "bytes": 12013,
-      "sha256": "434a302ce816bbd6147344ba9d24b71881f01395beed7c288f69831b28bb3f43"
+      "bytes": 12016,
+      "sha256": "811aa1e5bc54907408502b35c4182ef8870382cceefeb9dfd017e73bdc98b3e4"
     },
     {
       "path": "Tests/WorkshopLibraryHarness/WorkshopLibraryHarness.csproj",
-      "bytes": 522,
-      "sha256": "916956c9104a8d70810972e47e7b09ff5c399869c497699c64ceb9511a75c7f0"
+      "bytes": 587,
+      "sha256": "5da1e83abf65a6a0ef5a1bc2388a467a86e0cd2e254e44ed310f711ffee532a9"
     },
     {
       "path": "Tests/verify_source.py",
-      "bytes": 109489,
-      "sha256": "a93733509fcf6ca062923c04fc63792eb80d5cc7eac4dcd46d2d99791169f926"
+      "bytes": 110292,
+      "sha256": "a1344d528570e93d820a92c4443c42801eae05b7714e4b27aaedd92fcf8eaaec"
     },
     {
       "path": "Scripts/Check-Source.ps1",
-      "bytes": 6467,
-      "sha256": "7ffa59afcfb465dc3982e2c23b4e1ce1c0fc5619aaabd6ae79bc3d5916722231"
+      "bytes": 6618,
+      "sha256": "0460a7f4e323f17b23815d52e8a684a5a71261b2e68310d7b7dc425f31ba04ce"
     },
     {
       "path": "Scripts/Generate-SourceManifest.py",
-      "bytes": 2661,
-      "sha256": "76e57b97b71be33cb9d00bfae7639ef52a3659bc06efebb9b13d88f91185a557"
+      "bytes": 3094,
+      "sha256": "0e1a011c7078bf594a2f485e4fb1c6b7831f3e23138388dc8622a59b487b57f6"
     },
     {
       "path": "Scripts/Publish-WinX64.ps1",
@@ -777,9 +784,14 @@
       "sha256": "15408d4c673a14a000f832894645dd9db585834bfea58397aa23569d79add6bd"
     },
     {
+      "path": "README.md",
+      "bytes": 16,
+      "sha256": "cfa36b324235e6e07ced6f4651e91d9f07374c56397d2920f2d5bfdc1501cbb6"
+    },
+    {
       "path": "RUN_V5.bat",
-      "bytes": 2257,
-      "sha256": "8e3c90cbb8efce1f02099ec2a65b69c16007d441be1ab6e6e0aeaae65ad0df84"
+      "bytes": 2254,
+      "sha256": "47ef1437098bab4750740b541b2d8eaff4ab153b21c911505d05369e72b085ac"
     },
     {
       "path": "OPEN_V5.bat",
