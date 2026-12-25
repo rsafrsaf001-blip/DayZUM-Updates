@@ -1,0 +1,56 @@
+﻿DAYZ ULTIMATE MANAGER V5 — DEV 0.6 — BUILD 18 — PHASE 1 BATCHES 2–4
+
+Python source verification: 330/330 PASS (static/source checks only).
+Implemented source areas: Time Machine + Safe Mode, Automated Investigator, native Tray, Windows Shell notification balloons, and weighted Health Score.
+Executable harnesses included: BattlEyeRconParserHarness and Phase1RemainingHarness. Neither was executed in the preparation environment because the .NET SDK is unavailable.
+PowerShell Check-Source.ps1 was not executed because PowerShell is unavailable.
+The Windows .NET build, 0 Warning / 0 Error gate, WPF runtime, and DayZ/Steam/BattlEye live tests remain pending on Windows 11.
+Known notification limitation: Shell notification balloons are used; modern Windows Action Center Toast notifications are not implemented in this build.
+See Docs/BUILD_AND_QA_STATUS_AR.md and Tests/PHASE_1_BATCHES_2_TO_4_MANUAL_TESTS_AR.md.
+
+--- Historical BUILD 16 report follows ---
+
+DAYZ ULTIMATE MANAGER V5 — DEV 0.4 RELIABILITY FIX 01 — BUILD 16
+
+Python source verification: 206/206 passed (Tests/verify_source.py).
+Project and WPF XAML XML parsing: passed for all parsed project/XAML files.
+Embedded V4 reference ZIP integrity: passed.
+Source manifest: BUILD 16, 206 static checks, Windows/runtime status explicitly false.
+
+BUILD 16 static checks cover:
+- Single previous-version settings recovery and corruption handling.
+- Null normalization for settings and mod registrations.
+- Staged settings saves and post-save UI state commit.
+- RCon local-only restriction and password format validation.
+- Exact executable path matching for DayZ processes; no forced process kill.
+- Cancellable combined server/game startup sequencing.
+- Bounded recursive local scans and knowledge-file corruption protection.
+- Staged V4 import, numeric input validation, recovery-session synchronization.
+- Path safety, reserved Windows names, Workshop path resolution and bounded mod scans.
+- Live status refresh and current navigation state.
+- Restore transaction ordering and source-manifest consistency.
+
+Important limitations:
+- .NET SDK and PowerShell are not available in this preparation environment. `dotnet build`, `dotnet publish`, and `Scripts/Check-Source.ps1` were not run here.
+- Python static checks do not prove C# compilation or runtime behavior.
+- WPF was not launched; XAML templates, UI interaction, visual behavior, and data binding still require Windows testing.
+- Steam, DayZ Server/Client, Workshop, BattlEye RCon and live shutdown were not tested.
+- The EXE was not rebuilt in this environment; the ZIP is a source package.
+- The original audit's memory-leak claim was not accepted as confirmed: WPF PropertyChangedEventManager is a weak-event manager. Explicit handler cleanup was added, but runtime memory profiling remains unperformed.
+- The earlier claim that `.Take()` necessarily enumerates every file was corrected: enumeration is lazy unless an earlier operation forces materialization/sorting. BUILD 16 adds explicit depth, access and count bounds regardless.
+- `%LOCALAPPDATA%` data-root consolidation was deferred to avoid moving user data without an explicit migration plan. The hidden sidebar scrollbar remains by design, while mouse-wheel scrolling remains enabled.
+
+Required Windows validation:
+1. Extract the ZIP and run RUN_V5.bat (with .NET 10 SDK installed).
+2. Confirm the manager opens, navigate every page, and exercise settings save/recovery with a disposable test profile.
+3. Confirm local-only RCon behavior using a test server; do not expose RCon remotely.
+4. Test DayZ process detection and Start/Stop sequencing on a non-production test server.
+5. Test large/locked/unreadable Workshop and Profiles folders.
+
+This is a development source build, not a production-ready release.
+
+BUILD 16 HOTFIX 01:
+- Python source verification: 218/218 passed.
+- Added regressions for shared IsBusy hooks, legacy RCon host migration, settings reload recovery, newer-schema previous-file preservation, and RCon timeout reporting.
+- Added an isolated Windows ConfigurationService recovery harness and a manual Windows test plan. The harness was not executed in this environment.
+- `dotnet build` and `Scripts\Check-Source.ps1` were not run because .NET SDK and PowerShell are unavailable here. No zero-warning/zero-error claim is made.

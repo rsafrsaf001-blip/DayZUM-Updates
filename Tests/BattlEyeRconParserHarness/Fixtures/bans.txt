@@ -1,0 +1,5 @@
+GUID Bans:
+0 0123456789ABCDEF0123456789ABCDEF perm test fixture reason
+2 BE GUID: FEDCBA9876543210FEDCBA9876543210 60 legacy prefixed guid reason
+IP Bans:
+1 198.51.100.25 45 test fixture IP reason

@@ -1,0 +1,829 @@
+{
+  "product": "DayZ Ultimate Manager V5",
+  "version": "5.1.0",
+  "releaseDate": "2026-12-24",
+  "rights": "© Al-Mutairi — All rights reserved",
+  "target": "Windows 11 x64",
+  "framework": ".NET 10 WPF",
+  "publish": "Self-contained single-file win-x64",
+  "binaryIncluded": false,
+  "uiLanguages": [
+    "en-US",
+    "ar-SA"
+  ],
+  "uiDirection": "LTR for English, RTL for Arabic",
+  "backgroundAsset": "src/DayZUM.V5/Assets/Economy_Skyline_Background.jpg",
+  "navigation": [
+    "Overview",
+    "Server Control",
+    "Mod Library",
+    "Economy Center",
+    "Update Center",
+    "Diagnostics",
+    "Time Machine",
+    "Settings"
+  ],
+  "removedFeatures": [
+    "Scheduled Restart",
+    "Recovery Vault"
+  ],
+  "economyCenter": "Local CE XML scanner/editor with percentage preview; applies changes only after explicit confirmation and while server is stopped.",
+  "updateCenter": "HTTPS manifest feed with bounded package download and SHA-256 verification; feed must be configured by the user.",
+  "diagnostics": "Simple findings by default, technical details behind an advanced disclosure, and limited safe one-click repair.",
+  "modLibrary": "Read-only DayZ Steamworks subscription enumeration through local ISteamUGC API with App ID verification, merged with local Workshop downloads, Steam manifest state, public titles/previews, and server-registration status; local-only fallback when Steam is unavailable.",
+  "staticVerification": {
+    "windowsBuildPerformed": false,
+    "wpfRuntimeTestPerformed": false,
+    "steamDayzRconRuntimeTestPerformed": false,
+    "note": "Source checks are separate from Windows build, WPF runtime and live DayZ/Steam/BattlEye tests. These runtime validations must be performed on Windows 11."
+  },
+  "knownLimitations": [
+    "An update HTTPS feed URL and published release package must be configured before automatic updates can discover releases.",
+    "Windows .NET SDK 10 build, PowerShell checks, WPF interaction and live DayZ tests are not claimed until run on the target Windows machine.",
+    "Native Steamworks subscription enumeration requires Steam running under the same Windows user and DayZ client closed; otherwise the Mod Library falls back to locally downloaded Workshop folders."
+  ],
+  "schemaVersion": 1,
+  "projectVersion": "5.1.1.0",
+  "generatedUtc": "2026-12-25T10:48:42.062698+00:00",
+  "fileCount": 129,
+  "sourceFileCount": 129,
+  "staticCheckCount": 379,
+  "files": [
+    "src/DayZUM.V5/App.xaml",
+    "src/DayZUM.V5/App.xaml.cs",
+    "src/DayZUM.V5/Assets/Economy_Skyline_Background.jpg",
+    "src/DayZUM.V5/Assets/dayzum-emblem.ico",
+    "src/DayZUM.V5/DayZUM.V5.csproj",
+    "src/DayZUM.V5/GlobalUsings.cs",
+    "src/DayZUM.V5/Localization/LocExtension.cs",
+    "src/DayZUM.V5/Localization/LocalizationManager.cs",
+    "src/DayZUM.V5/MainWindow.xaml",
+    "src/DayZUM.V5/MainWindow.xaml.cs",
+    "src/DayZUM.V5/Models/AppSettings.cs",
+    "src/DayZUM.V5/Models/EconomyModels.cs",
+    "src/DayZUM.V5/Models/InvestigatorSummary.cs",
+    "src/DayZUM.V5/Models/ModAnalysisModels.cs",
+    "src/DayZUM.V5/Models/NavigationItem.cs",
+    "src/DayZUM.V5/Models/ObservableObject.cs",
+    "src/DayZUM.V5/Models/WorkshopLibraryItem.cs",
+    "src/DayZUM.V5/Services/AutomatedInvestigatorService.cs",
+    "src/DayZUM.V5/Services/BattlEyeRconClient.cs",
+    "src/DayZUM.V5/Services/BattlEyeRconParser.cs",
+    "src/DayZUM.V5/Services/ConfigurationService.cs",
+    "src/DayZUM.V5/Services/DailyMaintenanceScheduler.cs",
+    "src/DayZUM.V5/Services/DesktopNotificationService.cs",
+    "src/DayZUM.V5/Services/DpapiSecretProtector.cs",
+    "src/DayZUM.V5/Services/EconomyService.cs",
+    "src/DayZUM.V5/Services/HealthScoreService.cs",
+    "src/DayZUM.V5/Services/InvestigatorRules.cs",
+    "src/DayZUM.V5/Services/LegacyV4Importer.cs",
+    "src/DayZUM.V5/Services/LocalIntelligenceService.cs",
+    "src/DayZUM.V5/Services/LocalRptAnalyzer.cs",
+    "src/DayZUM.V5/Services/ModDependencyEngine.cs",
+    "src/DayZUM.V5/Services/ModInspectionService.cs",
+    "src/DayZUM.V5/Services/ModProfileService.cs",
+    "src/DayZUM.V5/Services/NavigationDiagnostics.cs",
+    "src/DayZUM.V5/Services/PathSafety.cs",
+    "src/DayZUM.V5/Services/SafeModeService.cs",
+    "src/DayZUM.V5/Services/SafeRepairService.cs",
+    "src/DayZUM.V5/Services/ServerProcessService.cs",
+    "src/DayZUM.V5/Services/SinglePreviousVersionFileStore.cs",
+    "src/DayZUM.V5/Services/SteamSubscriptionService.cs",
+    "src/DayZUM.V5/Services/TimeMachineService.cs",
+    "src/DayZUM.V5/Services/UpdateService.cs",
+    "src/DayZUM.V5/Services/WorkshopLibraryService.cs",
+    "src/DayZUM.V5/Services/WorkshopModManagementService.cs",
+    "src/DayZUM.V5/Services/WorkshopParityService.cs",
+    "src/DayZUM.V5/Services/WorkshopPathResolver.cs",
+    "src/DayZUM.V5/Services/WorkshopPreviewImageService.cs",
+    "src/DayZUM.V5/Services/XmlValidationService.cs",
+    "src/DayZUM.V5/ViewModels/AutomatedInvestigatorPageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/EconomyPageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/FeaturePageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/MainViewModel.cs",
+    "src/DayZUM.V5/ViewModels/ModCenterPageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/NavigationErrorPageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/OperationsStudioPageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/RelayCommand.cs",
+    "src/DayZUM.V5/ViewModels/ServerControlPageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/SettingsPageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/TimeMachinePageViewModel.cs",
+    "src/DayZUM.V5/ViewModels/UpdatePageViewModel.cs",
+    "src/DayZUM.V5/Views/AutomatedInvestigatorView.xaml",
+    "src/DayZUM.V5/Views/AutomatedInvestigatorView.xaml.cs",
+    "src/DayZUM.V5/Views/DashboardView.xaml",
+    "src/DayZUM.V5/Views/DashboardView.xaml.cs",
+    "src/DayZUM.V5/Views/EconomyView.xaml",
+    "src/DayZUM.V5/Views/EconomyView.xaml.cs",
+    "src/DayZUM.V5/Views/FeatureView.xaml",
+    "src/DayZUM.V5/Views/FeatureView.xaml.cs",
+    "src/DayZUM.V5/Views/ModCenterView.xaml",
+    "src/DayZUM.V5/Views/ModCenterView.xaml.cs",
+    "src/DayZUM.V5/Views/OperationsStudioView.xaml",
+    "src/DayZUM.V5/Views/OperationsStudioView.xaml.cs",
+    "src/DayZUM.V5/Views/ServerControlView.xaml",
+    "src/DayZUM.V5/Views/ServerControlView.xaml.cs",
+    "src/DayZUM.V5/Views/SettingsView.xaml",
+    "src/DayZUM.V5/Views/SettingsView.xaml.cs",
+    "src/DayZUM.V5/Views/TimeMachineView.xaml",
+    "src/DayZUM.V5/Views/TimeMachineView.xaml.cs",
+    "src/DayZUM.V5/Views/UpdateView.xaml",
+    "src/DayZUM.V5/Views/UpdateView.xaml.cs",
+    "Tests/BattlEyeRconParserHarness/BattlEyeRconParserHarness.csproj",
+    "Tests/BattlEyeRconParserHarness/Fixtures/bans.txt",
+    "Tests/BattlEyeRconParserHarness/Fixtures/players.txt",
+    "Tests/BattlEyeRconParserHarness/Program.cs",
+    "Tests/ConfigurationServiceAtomicHarness/ConfigurationServiceAtomicHarness.csproj",
+    "Tests/ConfigurationServiceAtomicHarness/Program.cs",
+    "Tests/EconomyHarness/EconomyHarness.csproj",
+    "Tests/EconomyHarness/Program.cs",
+    "Tests/HOTFIX_01_MANUAL_TESTS_AR.md",
+    "Tests/MOD_MANAGEMENT_MANUAL_TESTS_AR.md",
+    "Tests/PHASE_1_BATCHES_2_TO_4_MANUAL_TESTS_AR.md",
+    "Tests/PHASE_1_BATCH_1_MANUAL_TESTS_AR.md",
+    "Tests/Phase1RemainingHarness/Phase1RemainingHarness.csproj",
+    "Tests/Phase1RemainingHarness/Program.cs",
+    "Tests/RCON_PROTOCOL_AND_PLAYER_FIXTURES_AR.md",
+    "Tests/WORKSHOP_LIBRARY_MANUAL_TESTS_AR.md",
+    "Tests/WorkshopLibraryHarness/Program.cs",
+    "Tests/WorkshopLibraryHarness/WorkshopLibraryHarness.csproj",
+    "Tests/verify_source.py",
+    "Scripts/Check-Source.ps1",
+    "Scripts/Generate-SourceManifest.py",
+    "Scripts/Publish-WinX64.ps1",
+    "Docs/BUILD_17_HOTFIX_01_AR.md",
+    "Docs/BUILD_18_CHECKFIX_01_AR.md",
+    "Docs/BUILD_18_CHECKFIX_02_AR.md",
+    "Docs/BUILD_18_CHECKFIX_03_AR.md",
+    "Docs/BUILD_AND_QA_STATUS_AR.md",
+    "Docs/DELIVERY_STATUS_AR.md",
+    "Docs/ECONOMY_CENTER.md",
+    "Docs/FEATURE_ROADMAP_AR.md",
+    "Docs/IMPLEMENTATION_NOTES.md",
+    "Docs/LEGACY_V4_MIGRATION_MAP.md",
+    "Docs/NAVIGATION_FIX_14.md",
+    "Docs/PHASE_1_BATCH_1_LIVE_COMMAND_CENTER_AR.md",
+    "Docs/PHASE_STATUS_AR.md",
+    "Docs/RELIABILITY_FIX_01_AR.md",
+    "Docs/SECURITY_AND_BACKUP_AR.md",
+    "Docs/SHARP_UI_FIX_15.md",
+    "Docs/STATIC_TEST_REPORT_AR.txt",
+    "Docs/UPDATE_FEED_FORMAT.md",
+    "Docs/V5.1_HOTFIX_01_AR.md",
+    "Docs/V5.1_HOTFIX_03_AR.md",
+    "Docs/V5.1_MOD_LIBRARY_FIX_02_AR.md",
+    "Docs/V5.1_MOD_LIBRARY_FIX_03_AR.md",
+    "Docs/V5.1_MOD_MANAGEMENT_FIX_AR.md",
+    "Docs/V5.1_WORKSHOP_LIBRARY_FIX_AR.md",
+    ".github/workflows/publish-update.yml",
+    "RUN_V5.bat",
+    "OPEN_V5.bat"
+  ],
+  "hashes": [
+    {
+      "path": "src/DayZUM.V5/App.xaml",
+      "bytes": 9058,
+      "sha256": "04ff4654f1289e83faf2624833fc017d22d7f598849027492b8569e85f55321a"
+    },
+    {
+      "path": "src/DayZUM.V5/App.xaml.cs",
+      "bytes": 4187,
+      "sha256": "01b973925de99fbf9394b6adac444a67b64d2944017cca7a197c43ded5a9904e"
+    },
+    {
+      "path": "src/DayZUM.V5/Assets/Economy_Skyline_Background.jpg",
+      "bytes": 353764,
+      "sha256": "dd5c35661a7f64cd29019895842cdd1c9a5f460415a5f36f43572cfd6da08895"
+    },
+    {
+      "path": "src/DayZUM.V5/Assets/dayzum-emblem.ico",
+      "bytes": 50823,
+      "sha256": "dfb282603bd3b46c3223349380b767165585aba2d0bf2dbf3fa20b15426adb0e"
+    },
+    {
+      "path": "src/DayZUM.V5/DayZUM.V5.csproj",
+      "bytes": 1543,
+      "sha256": "03a30f4efd0723f70eeb9e0a9ebd8ba314da566b68c4eda6eb908c002283e403"
+    },
+    {
+      "path": "src/DayZUM.V5/GlobalUsings.cs",
+      "bytes": 120,
+      "sha256": "05906ca63a5c0b23b13223cf686f8ab0cd8e4a7a04cbe2aa0041dd88b455e25e"
+    },
+    {
+      "path": "src/DayZUM.V5/Localization/LocExtension.cs",
+      "bytes": 931,
+      "sha256": "657d1980554d7a6f443207ded3d28960addc9c0fd3228ada72e56d4de5cfce52"
+    },
+    {
+      "path": "src/DayZUM.V5/Localization/LocalizationManager.cs",
+      "bytes": 50437,
+      "sha256": "02c3054d266b78b3f8289c6bffdc38a6f09e8caf9b2c992f62bcb058c6d12933"
+    },
+    {
+      "path": "src/DayZUM.V5/MainWindow.xaml",
+      "bytes": 17272,
+      "sha256": "12ba85f34aa25a8b17caf6b8922907875404bd533137463db1749df0b7c6f98b"
+    },
+    {
+      "path": "src/DayZUM.V5/MainWindow.xaml.cs",
+      "bytes": 5470,
+      "sha256": "25205cf2c465e075d5df3d3012d60cdc3edf8692c90383afbcf505cb0a26b238"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/AppSettings.cs",
+      "bytes": 10587,
+      "sha256": "4e8ba50b0f8f8a9020c28f72345a79b4cd2e711499b4b99994abec8fa3463920"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/EconomyModels.cs",
+      "bytes": 5899,
+      "sha256": "b8615ea7b0d675b8ec6bfe891570c7024e96c7a28dcfa6275de0bc4e9bd7ddf5"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/InvestigatorSummary.cs",
+      "bytes": 294,
+      "sha256": "7866ebb4fe646bfbdb12656025e4952e4cbf24910ca19c392733a54eea61821b"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/ModAnalysisModels.cs",
+      "bytes": 1778,
+      "sha256": "3492fb676724febb4b7c3cf8d1bcfdd6653273acf1f65bba48586bdeb0fc73eb"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/NavigationItem.cs",
+      "bytes": 681,
+      "sha256": "8c988f545ef36bee8fc5411d3a45948432b3a7a1300f5b6289042af6b73764ed"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/ObservableObject.cs",
+      "bytes": 724,
+      "sha256": "8952e9a00918d72d92511cde3d575d2265a9f2ac952c57e59986b9c69a1fcb3d"
+    },
+    {
+      "path": "src/DayZUM.V5/Models/WorkshopLibraryItem.cs",
+      "bytes": 1437,
+      "sha256": "7f4b2ec34f84f2ffae1c7e36cb5ff6a673a5cc9d95f5a4de631d00f57add6f0e"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/AutomatedInvestigatorService.cs",
+      "bytes": 15505,
+      "sha256": "f39cda25b938a304a031fe002f9d8439f7094f30011e26152ee2a8463523c437"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/BattlEyeRconClient.cs",
+      "bytes": 20487,
+      "sha256": "867917b359e3af91e4c652642bc1a4411effa03cbf8bcc3c224c100c23abcca0"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/BattlEyeRconParser.cs",
+      "bytes": 7896,
+      "sha256": "8d4c0f9589cb1000405f7adebdebfad64e66896feb5af9e30ee82c39000b88a2"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/ConfigurationService.cs",
+      "bytes": 5462,
+      "sha256": "c6078b377bb28c994a3a1b0e417afd8f2ae2383453b079794e02dea6308e3aa4"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/DailyMaintenanceScheduler.cs",
+      "bytes": 3719,
+      "sha256": "7e5af56d38a2ec5767e55e7d15c96a4c8df4d06d2b88553128ab1c8420e1c26c"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/DesktopNotificationService.cs",
+      "bytes": 8012,
+      "sha256": "342a5c30145b17e661abf3936e09f7f270fe3b5b029bb749c64242c69b81bb7a"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/DpapiSecretProtector.cs",
+      "bytes": 3664,
+      "sha256": "039e38a1da7ab733508fa69914ce440eae3352675de8735330a66ba598754360"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/EconomyService.cs",
+      "bytes": 22839,
+      "sha256": "e748ed1909fdae89fad8d78e3c3b5d11d6d0c55daebed2075abf7e4a6c9f9012"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/HealthScoreService.cs",
+      "bytes": 3434,
+      "sha256": "bf91df026a3a55592275868a04c2b9f7c77dfe06d944b2309c91bb3803c7a011"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/InvestigatorRules.cs",
+      "bytes": 3064,
+      "sha256": "d7495866c58054955f0d080d966a9ed1c52801cf0c6d9ff204da84ed7e844e14"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/LegacyV4Importer.cs",
+      "bytes": 3507,
+      "sha256": "0174b7fd6062031c241669eb8904abefa4b55efef16b67a987b812ef30654b94"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/LocalIntelligenceService.cs",
+      "bytes": 53098,
+      "sha256": "8f4c084f77fb1852372056048b1441d652a23ac8209823d0867d74c4224249e2"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/LocalRptAnalyzer.cs",
+      "bytes": 8432,
+      "sha256": "e569364ed460a6ba25d9f4e251bd6d0f9796476f6a7ef8bd2ee34a02d98608a9"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/ModDependencyEngine.cs",
+      "bytes": 8026,
+      "sha256": "37543c1a8554ac03945acf70adba30aff303332e784fed201836556f91850d02"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/ModInspectionService.cs",
+      "bytes": 4471,
+      "sha256": "397327c0f4bc00b07a33179ba8b8492cfde980efd4ab7291d38661dd74f013cf"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/ModProfileService.cs",
+      "bytes": 6682,
+      "sha256": "c9a64a3eb028537e1e9038d0000aa635683f14f70c36ca47d3da08d7559ac756"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/NavigationDiagnostics.cs",
+      "bytes": 1188,
+      "sha256": "b0bc9859e075a962ca907ae9f3b83976dee2bf112efaa57ae1f5b43d0a47cd07"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/PathSafety.cs",
+      "bytes": 1481,
+      "sha256": "7c6c8536cdc4960626c079c6d5706bb3f5a03208da3f01a6a2ffba11d4df5c0f"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/SafeModeService.cs",
+      "bytes": 6298,
+      "sha256": "50a36905d3f19c83f2bccc76ee9b58c9dc9ffb3d91ae4c93a858933da135897d"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/SafeRepairService.cs",
+      "bytes": 6374,
+      "sha256": "e812b749c0241aa5cd9a859a14e4d5ada930fc8b70388b8b995e20e828b619c9"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/ServerProcessService.cs",
+      "bytes": 18853,
+      "sha256": "9fb23a12268ba58975a79347c8fb0ff1f72cafc5bf3b4fe5e20d04c77150d432"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/SinglePreviousVersionFileStore.cs",
+      "bytes": 6184,
+      "sha256": "5694266b33c7d76c8a9554dc85afcbcc7f5f55c6bf4f22c9dcd41136351c98fd"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/SteamSubscriptionService.cs",
+      "bytes": 14721,
+      "sha256": "70f8514027e30b02380afc8029209740f55433907be90a624448cfae250632a5"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/TimeMachineService.cs",
+      "bytes": 57115,
+      "sha256": "bed2dc950e083d9a9001c9a6a8db161d3324ddf655253d609ab23088d101f2b2"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/UpdateService.cs",
+      "bytes": 16535,
+      "sha256": "9593a01ce77aa6495fc568ca5ad35875672524fef6f5f637b92ddd9d5d9a6104"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/WorkshopLibraryService.cs",
+      "bytes": 16648,
+      "sha256": "3f671dd7962033dd1331c808a47eb66a7473cbde33911d12d7170cbc180e0d36"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/WorkshopModManagementService.cs",
+      "bytes": 36659,
+      "sha256": "4be15af0a4a25e02057a2a53211a6763ecb087e890bae3e3717e5e32dacb101e"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/WorkshopParityService.cs",
+      "bytes": 4164,
+      "sha256": "f8cb3fb3b6d0869ad87019f385f50b4694d4c48b36d9322c2364384555aa5009"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/WorkshopPathResolver.cs",
+      "bytes": 1598,
+      "sha256": "f453639b1cd7a59655541edfb70ac0bf0976645a5bf0d6721e91cfa01aadaa79"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/WorkshopPreviewImageService.cs",
+      "bytes": 8333,
+      "sha256": "bb256620529cf9830d949e3e26740cb00b791bb68af0df1c89a929ac865b4108"
+    },
+    {
+      "path": "src/DayZUM.V5/Services/XmlValidationService.cs",
+      "bytes": 1102,
+      "sha256": "6c57a1a5c5b8ebaab2a8caa8edcd94dc1395cd03e92fe4540e0d7628f925d54c"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/AutomatedInvestigatorPageViewModel.cs",
+      "bytes": 11944,
+      "sha256": "949cf2303dbf574edd5a2bc55d30f2727a92d0b66998dba5a6eda2f3d2f52221"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/EconomyPageViewModel.cs",
+      "bytes": 10682,
+      "sha256": "9666cb2b21c2be89bca5cb4762e2810e8c1ce1535701e23c3501a982d8e233a8"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/FeaturePageViewModel.cs",
+      "bytes": 10011,
+      "sha256": "147671659980691f4b0b7042dd24876f8676d9504890614e7df1ea1636d8bb14"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/MainViewModel.cs",
+      "bytes": 11575,
+      "sha256": "1fd76b029427ff6bb8faa89fbccbfa1db7459bd9a10bfa8e89e34f3c8f49faab"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/ModCenterPageViewModel.cs",
+      "bytes": 36410,
+      "sha256": "88c524323b1083335c6ed53edf3f1c25ea76c57559de2d64f75f6642d6798faf"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/NavigationErrorPageViewModel.cs",
+      "bytes": 552,
+      "sha256": "efa8afa04f90efe7948d8af25dc86974587e2323f9dc48a5f572d73875eb8f32"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/OperationsStudioPageViewModel.cs",
+      "bytes": 21871,
+      "sha256": "d68360b92c720192cf7e04b340ef43a5f27ab620f3b08805a000135795777a01"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/RelayCommand.cs",
+      "bytes": 1577,
+      "sha256": "a41ce7261cd5a39220395b60a9bb61f9d28280d74f55e388b6cbad47b0e9f2f3"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/ServerControlPageViewModel.cs",
+      "bytes": 38631,
+      "sha256": "693bfdf204751d20c990c540c17d33fffdd79ee69c78f3be06ef35313bbfd198"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/SettingsPageViewModel.cs",
+      "bytes": 10794,
+      "sha256": "905ed2390fc187b73d2c64bb29fd12dba6cfb1a6416e4138f288816c6379f093"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/TimeMachinePageViewModel.cs",
+      "bytes": 15771,
+      "sha256": "88b7ac52391456ffaa47ad39f9a66b7e0a53d3bec02c29c7ee94c492c1d1e3fa"
+    },
+    {
+      "path": "src/DayZUM.V5/ViewModels/UpdatePageViewModel.cs",
+      "bytes": 5740,
+      "sha256": "8c2568965b4208ad24ddf62d65f4d046b46f230c4c3651b9661ad779a1ffef53"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/AutomatedInvestigatorView.xaml",
+      "bytes": 9756,
+      "sha256": "b39ad684b3cb6c927b845700097a670e39a7ac122185806a18e3086e599a0df0"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/AutomatedInvestigatorView.xaml.cs",
+      "bytes": 190,
+      "sha256": "4d9ce358fb887f21f704907bcbccfd1f3b3f58053aaeba1a1a608187bb454e00"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/DashboardView.xaml",
+      "bytes": 5234,
+      "sha256": "07e5208df4921403edc742345edbdac840525c8e7ce179077db345cde3ec42c4"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/DashboardView.xaml.cs",
+      "bytes": 168,
+      "sha256": "ce898ba7cdff7b5b5ffbcb38e292fafa63e0370c25ea04da7ce0af1ab6848ef8"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/EconomyView.xaml",
+      "bytes": 8927,
+      "sha256": "0df7c557c9c57294361c93512a2494758377d51862c5bb26f09b46bc973ddc7c"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/EconomyView.xaml.cs",
+      "bytes": 162,
+      "sha256": "4c19f2ece0d449c57c62c17375928ccf61fabc0f1dac676a6c9dd838971abc1c"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/FeatureView.xaml",
+      "bytes": 4127,
+      "sha256": "19d2627ca96440558010d6890854769c65578e7da8bfc385e2c4e988f5ee214d"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/FeatureView.xaml.cs",
+      "bytes": 164,
+      "sha256": "bcbe150bd34335b12d168196fb7bd994848de3d52cad3cbc19f599f264c41be9"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/ModCenterView.xaml",
+      "bytes": 18256,
+      "sha256": "695d67365bd6af20036fa50c95fb842248d8a51723473ad94f811929549e9cdf"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/ModCenterView.xaml.cs",
+      "bytes": 169,
+      "sha256": "259f2a33f25fb880691a2e5fb7ba6526b882f0a25470389bebf7f7a69598402b"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/OperationsStudioView.xaml",
+      "bytes": 13205,
+      "sha256": "69d00d7e70e5755889b7f52d4b78bedf1ec07c1158e945e7b2fe240b97ea2930"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/OperationsStudioView.xaml.cs",
+      "bytes": 183,
+      "sha256": "4e039c16f694688c7438c21c1bfe4ff913360dd9fe7b097f51ecb835007ce152"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/ServerControlView.xaml",
+      "bytes": 13611,
+      "sha256": "85d0c4204b3a459fd2c3ef33bd378ec5ed41e6e9c7cf5049cf6dbceadb78cbe5"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/ServerControlView.xaml.cs",
+      "bytes": 176,
+      "sha256": "2e7e10062abb16c89ceb50a360edc067bf378c3003a41b3a0503332ce0242ccb"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/SettingsView.xaml",
+      "bytes": 4784,
+      "sha256": "f5b9783d9b3900f0b37b85ac5bb94ed64d50535a57f2430e4791f622b4e0876f"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/SettingsView.xaml.cs",
+      "bytes": 939,
+      "sha256": "2b9b2460eac61e54f1c7c609982ee6a03a8a09bceecf51f86e0b0c2749d1d118"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/TimeMachineView.xaml",
+      "bytes": 8631,
+      "sha256": "1b0d3585d7af31eba4a192685c0eb8931a0a0aa8b7d1d20d141062b2b6f60d8e"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/TimeMachineView.xaml.cs",
+      "bytes": 170,
+      "sha256": "161753b7446bb22cb4fe425037f5f9fed8e4cc54771170a95671067c58d6e989"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/UpdateView.xaml",
+      "bytes": 3836,
+      "sha256": "a69e4d8d7d2396b0333633548397ec17f79027ddf7db727a888e37c1cb978b6f"
+    },
+    {
+      "path": "src/DayZUM.V5/Views/UpdateView.xaml.cs",
+      "bytes": 160,
+      "sha256": "3fa4ee973a4797196f7c02f2047cac4bdc6261adf0ac84d5f7221fe2ee216638"
+    },
+    {
+      "path": "Tests/BattlEyeRconParserHarness/BattlEyeRconParserHarness.csproj",
+      "bytes": 543,
+      "sha256": "942323cd7dc8004720b8a6c9276aba281a041184603c5434c0fd24b6c87772ef"
+    },
+    {
+      "path": "Tests/BattlEyeRconParserHarness/Fixtures/bans.txt",
+      "bytes": 197,
+      "sha256": "c0fb44b4acf595112568261d3c7f5f9fd8b957d0943b659b0b49b393dace86c6"
+    },
+    {
+      "path": "Tests/BattlEyeRconParserHarness/Fixtures/players.txt",
+      "bytes": 289,
+      "sha256": "8de77210163b4e01e5f1f20afc0d9a868ad25872ca9fd8e6abeff1eac08e4568"
+    },
+    {
+      "path": "Tests/BattlEyeRconParserHarness/Program.cs",
+      "bytes": 2979,
+      "sha256": "d05ed2697310c8ee14fd9a089fd71fe7416a663bda4004f9653f83179b6b4141"
+    },
+    {
+      "path": "Tests/ConfigurationServiceAtomicHarness/ConfigurationServiceAtomicHarness.csproj",
+      "bytes": 431,
+      "sha256": "73cac4007f7c1fab8e6960cc1511d9f11afcc0b5c5b5dea8721359164d82b06b"
+    },
+    {
+      "path": "Tests/ConfigurationServiceAtomicHarness/Program.cs",
+      "bytes": 5929,
+      "sha256": "44175af199cc121765d30d5b57219a19bbbd431cc427ed0e5a5063be4259e7f5"
+    },
+    {
+      "path": "Tests/EconomyHarness/EconomyHarness.csproj",
+      "bytes": 431,
+      "sha256": "73cac4007f7c1fab8e6960cc1511d9f11afcc0b5c5b5dea8721359164d82b06b"
+    },
+    {
+      "path": "Tests/EconomyHarness/Program.cs",
+      "bytes": 5397,
+      "sha256": "aeff3e8f04e76085b9ac23783dd1c01df6ee726b95dd8a8177a8de04e9f90978"
+    },
+    {
+      "path": "Tests/HOTFIX_01_MANUAL_TESTS_AR.md",
+      "bytes": 3598,
+      "sha256": "ecad8f7ad62274e7ec91dbcd196a7fce28440e266e16b940365fd6ea96741b5f"
+    },
+    {
+      "path": "Tests/MOD_MANAGEMENT_MANUAL_TESTS_AR.md",
+      "bytes": 1127,
+      "sha256": "281b189efad6abd2e969064106c335ba7dbdd3b8d3e57a82cebb71ec1c9a5fad"
+    },
+    {
+      "path": "Tests/PHASE_1_BATCHES_2_TO_4_MANUAL_TESTS_AR.md",
+      "bytes": 7817,
+      "sha256": "72e752df91be4b4cbebbc353beee6c5898ecc72d75faaf6c54a870b216df78dc"
+    },
+    {
+      "path": "Tests/PHASE_1_BATCH_1_MANUAL_TESTS_AR.md",
+      "bytes": 5316,
+      "sha256": "3eb95b27a24e3393f091a1f5edd66ea5d07410c93487855506a36c2bbe0cb1a5"
+    },
+    {
+      "path": "Tests/Phase1RemainingHarness/Phase1RemainingHarness.csproj",
+      "bytes": 2078,
+      "sha256": "d108500cbd9fcca37542216c2578c1275041f7b825dcdbbaf2f03030af61b9f6"
+    },
+    {
+      "path": "Tests/Phase1RemainingHarness/Program.cs",
+      "bytes": 15049,
+      "sha256": "c708e233a92ea3e2b7dba33ed94b18d4a4af48a34a6ce45eb865c2a493ac6ff3"
+    },
+    {
+      "path": "Tests/RCON_PROTOCOL_AND_PLAYER_FIXTURES_AR.md",
+      "bytes": 4930,
+      "sha256": "e527c80f7117947acdf7d9584221b6b682fd2ed9467caf63364b6b2028275f4c"
+    },
+    {
+      "path": "Tests/WORKSHOP_LIBRARY_MANUAL_TESTS_AR.md",
+      "bytes": 2074,
+      "sha256": "189855e50fee2353111f8ba584fede2e236e1a89783ca9fa7ca46a668eee1bda"
+    },
+    {
+      "path": "Tests/WorkshopLibraryHarness/Program.cs",
+      "bytes": 12013,
+      "sha256": "434a302ce816bbd6147344ba9d24b71881f01395beed7c288f69831b28bb3f43"
+    },
+    {
+      "path": "Tests/WorkshopLibraryHarness/WorkshopLibraryHarness.csproj",
+      "bytes": 522,
+      "sha256": "916956c9104a8d70810972e47e7b09ff5c399869c497699c64ceb9511a75c7f0"
+    },
+    {
+      "path": "Tests/verify_source.py",
+      "bytes": 108587,
+      "sha256": "b619d361c85fd412db3575c7b46f60fec5637fd8d0d0e6a068f62d4b638b0acb"
+    },
+    {
+      "path": "Scripts/Check-Source.ps1",
+      "bytes": 6467,
+      "sha256": "7e92ce5e409cfcb629f9539500ee91182bd14a4d2030155cbdd9d1ce445c0614"
+    },
+    {
+      "path": "Scripts/Generate-SourceManifest.py",
+      "bytes": 2661,
+      "sha256": "68dad0c5c356c57f2f0d92febcb0625342fee33bbcd13ac183d7f90b604e80f8"
+    },
+    {
+      "path": "Scripts/Publish-WinX64.ps1",
+      "bytes": 934,
+      "sha256": "db69f3441085c18c116018b49d1b9657f6c6c169833770ede766c575c019082a"
+    },
+    {
+      "path": "Docs/BUILD_17_HOTFIX_01_AR.md",
+      "bytes": 2245,
+      "sha256": "c50c2c0a581f8c4d8612a2144a71f7546504537b70df106dd638026601993b1a"
+    },
+    {
+      "path": "Docs/BUILD_18_CHECKFIX_01_AR.md",
+      "bytes": 1383,
+      "sha256": "126296e7be47bb48b98d14fd7ac27f777284151333984e6a68b1c6fffa82f2a5"
+    },
+    {
+      "path": "Docs/BUILD_18_CHECKFIX_02_AR.md",
+      "bytes": 1517,
+      "sha256": "f614b7e28defdd1fd5f3cf0e3193b9bc038ac9586e7e9081ddd838b308a65c3d"
+    },
+    {
+      "path": "Docs/BUILD_18_CHECKFIX_03_AR.md",
+      "bytes": 1186,
+      "sha256": "8f7e6186042620dbafdc412dc98cbc0882a65c21b90f5dd9b7d61c941ee1951b"
+    },
+    {
+      "path": "Docs/BUILD_AND_QA_STATUS_AR.md",
+      "bytes": 4761,
+      "sha256": "b54a7422f5e037a9b3946b144c4e8919a2c42f884ae8268e61a9619dc3430d73"
+    },
+    {
+      "path": "Docs/DELIVERY_STATUS_AR.md",
+      "bytes": 18206,
+      "sha256": "6b554bbd4a33dbec13847c28edb87c4658bc8eddc4d835cf74409b52f6b27919"
+    },
+    {
+      "path": "Docs/ECONOMY_CENTER.md",
+      "bytes": 2057,
+      "sha256": "0b7626fdee5b30286b98caa8798292c2f2370718c7781216f28282988a3512c1"
+    },
+    {
+      "path": "Docs/FEATURE_ROADMAP_AR.md",
+      "bytes": 4384,
+      "sha256": "03cfb5a3e96d7c77ebd9a8798edc6ae0f9f4893f594a5302c844711864a1272e"
+    },
+    {
+      "path": "Docs/IMPLEMENTATION_NOTES.md",
+      "bytes": 2691,
+      "sha256": "e31a54ff55beec31f4b313cfc3c21e52d26a85db94727a1d34d67ff2bdeed56f"
+    },
+    {
+      "path": "Docs/LEGACY_V4_MIGRATION_MAP.md",
+      "bytes": 9878,
+      "sha256": "c2027006618d9a40c56f818c7d944d36a9056b2d0549413072b753fae46cdb7e"
+    },
+    {
+      "path": "Docs/NAVIGATION_FIX_14.md",
+      "bytes": 1561,
+      "sha256": "a412da0d3c2baf4f5a05bb966345ced4492c2b0596012e75caa4dc588a9f5203"
+    },
+    {
+      "path": "Docs/PHASE_1_BATCH_1_LIVE_COMMAND_CENTER_AR.md",
+      "bytes": 6285,
+      "sha256": "c9e08f9084217e95874ae73f454ab13c0f7d9bea3102a1c6a5324f1ca8d992b7"
+    },
+    {
+      "path": "Docs/PHASE_STATUS_AR.md",
+      "bytes": 4029,
+      "sha256": "af84b2f731c8e540644606e9bcc61c7c2ea3a93a76414381609b4766bca09c62"
+    },
+    {
+      "path": "Docs/RELIABILITY_FIX_01_AR.md",
+      "bytes": 7609,
+      "sha256": "900368caa62cf1d50746476bd63b7306d517e5a707f83daae458d1bf6f2519c0"
+    },
+    {
+      "path": "Docs/SECURITY_AND_BACKUP_AR.md",
+      "bytes": 1395,
+      "sha256": "bcb9cb588197b3a2169da6d894957d6fcc508a1c76b1f034a9d0a3dea93cf56b"
+    },
+    {
+      "path": "Docs/SHARP_UI_FIX_15.md",
+      "bytes": 1080,
+      "sha256": "8d409224ee2c7477917514957e67c3ae950a89b6723ae22979180bb8c7540a79"
+    },
+    {
+      "path": "Docs/STATIC_TEST_REPORT_AR.txt",
+      "bytes": 4344,
+      "sha256": "de5796252e652e1e9a207d6e495718408b4098c988216173c14c9a2802a5c84c"
+    },
+    {
+      "path": "Docs/UPDATE_FEED_FORMAT.md",
+      "bytes": 1606,
+      "sha256": "7f4f8b0ab204757ffa64f284cad0088cb3866a2c47e1111a6fd7cfeaa6ddd0d6"
+    },
+    {
+      "path": "Docs/V5.1_HOTFIX_01_AR.md",
+      "bytes": 3221,
+      "sha256": "9280857bfc14c1bea362766f88d0a7f53f9e36722618498e6d97d8678c2ec4b9"
+    },
+    {
+      "path": "Docs/V5.1_HOTFIX_03_AR.md",
+      "bytes": 1438,
+      "sha256": "b33ac12f1f3af4711a8286b1bb15ca52c8ac7edf303c7ef9b3af733d3663814b"
+    },
+    {
+      "path": "Docs/V5.1_MOD_LIBRARY_FIX_02_AR.md",
+      "bytes": 1170,
+      "sha256": "4b2575ef37c2a492ccbd9c781df96a7538a8edf86151f8be5b5ca59dfbf87860"
+    },
+    {
+      "path": "Docs/V5.1_MOD_LIBRARY_FIX_03_AR.md",
+      "bytes": 1351,
+      "sha256": "5c1f895c7690c93fe891b537bd2634e57109b926aa4419bad86a62827e05c8f3"
+    },
+    {
+      "path": "Docs/V5.1_MOD_MANAGEMENT_FIX_AR.md",
+      "bytes": 4522,
+      "sha256": "609d34da8bd72d89de88edc9776d066f67f631072a14ad36a717611b0704a60e"
+    },
+    {
+      "path": "Docs/V5.1_WORKSHOP_LIBRARY_FIX_AR.md",
+      "bytes": 3353,
+      "sha256": "f77652aa416a86626f4c77bfc7a76d4feed2cb8426d18a871d239def813cbab0"
+    },
+    {
+      "path": ".github/workflows/publish-update.yml",
+      "bytes": 3416,
+      "sha256": "15408d4c673a14a000f832894645dd9db585834bfea58397aa23569d79add6bd"
+    },
+    {
+      "path": "RUN_V5.bat",
+      "bytes": 2257,
+      "sha256": "8e3c90cbb8efce1f02099ec2a65b69c16007d441be1ab6e6e0aeaae65ad0df84"
+    },
+    {
+      "path": "OPEN_V5.bat",
+      "bytes": 233,
+      "sha256": "1b065728a23c0f7057810c104f89ea78f5543466056f42fd98155ab933afa704"
+    }
+  ]
+}

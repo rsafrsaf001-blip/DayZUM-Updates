@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="DayZUM.V5.Views.UpdateView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent" Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <TextBlock Text="UPDATE CENTER" FontSize="25" FontWeight="Bold"/>
+            <TextBlock Text="Verified program updates. This system never updates DayZ server files, Workshop mods, or world storage."
+                       Foreground="{StaticResource MutedBrush}" Margin="0,6,0,18" TextWrapping="Wrap"/>
+            <Border Style="{StaticResource RaisedCardStyle}" Background="#E00B1D2E" Padding="18" Margin="3,0,3,12">
+                <StackPanel>
+                    <TextBlock Text="UPDATE SOURCE" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text="UPDATE FEED URL" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="3,9,3,0"/>
+                    <TextBox Text="{Binding FeedUrl, UpdateSourceTrigger=PropertyChanged}" Margin="3,3,3,8"/>
+                    <WrapPanel>
+                        <Button Content="SAVE UPDATE SOURCE" Command="{Binding SaveFeedCommand}"/>
+                        <Button Content="CHECK FOR UPDATES" Command="{Binding CheckCommand}" Background="#245A77"/>
+                    </WrapPanel>
+                    <TextBlock Text="The official release feed is preconfigured. Check for updates to retrieve the latest published manager version." Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="3,9,3,0"/>
+                </StackPanel>
+            </Border>
+            <Grid Margin="3,0,3,12">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource RaisedCardStyle}" Background="#D1122539" Padding="16" Margin="0,0,6,0">
+                    <StackPanel><TextBlock Text="CURRENT VERSION" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="{Binding CurrentVersion}" FontSize="24" FontWeight="Bold" Margin="0,7,0,0"/></StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource RaisedCardStyle}" Background="#D1122539" Padding="16" Margin="6,0,0,0">
+                    <StackPanel><TextBlock Text="LATEST VERSION" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="{Binding LatestVersion}" FontSize="24" FontWeight="Bold" Margin="0,7,0,0"/></StackPanel>
+                </Border>
+            </Grid>
+            <Border Style="{StaticResource RaisedCardStyle}" Background="#D10E2033" Padding="18" Margin="3,0,3,12">
+                <StackPanel>
+                    <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding ReleaseNotes}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,0"/>
+                    <Button Content="DOWNLOAD, VERIFY &amp; INSTALL" Command="{Binding InstallCommand}" Background="#1D6A62" HorizontalAlignment="Left" Margin="0,14,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#302B2333" BorderBrush="#8B7044" BorderThickness="1" CornerRadius="10" Padding="13" Margin="3,0,3,8">
+                <TextBlock Text="Security: the feed and package must use HTTPS. The package SHA-256 must match the feed exactly. Only the manager's single-file EXE is accepted. A temporary rollback copy is retained only during installation and removed after successful startup."
+                           TextWrapping="Wrap" Foreground="#F2D7A6"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

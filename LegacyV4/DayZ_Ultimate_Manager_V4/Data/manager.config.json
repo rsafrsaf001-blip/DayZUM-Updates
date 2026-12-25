@@ -1,0 +1,19 @@
+{
+  "Version": "1.1.0",
+  "ServerPath": "D:\\SteamLibrary\\steamapps\\common\\DayZServer",
+  "WorkshopPath": "D:\\SteamLibrary\\steamapps\\workshop\\content\\221100",
+  "WorkshopAppId": "221100",
+  "ServerConfig": "serverDZ.cfg",
+  "ProfilesPath": "config",
+  "Port": 2302,
+  "MaxModsPerBatch": 2,
+  "ActiveMods": [],
+  "DisabledMods": [],
+  "LastScan": null,
+  "DayZClientPath": "D:\\SteamLibrary\\steamapps\\common\\DayZ",
+  "BackgroundMotionEnabled": false,
+  "UiBrightness": 68,
+  "AmbientAudioEnabled": false,
+  "AmbientAudioVolume": 10,
+  "SnowfallEnabled": false
+}

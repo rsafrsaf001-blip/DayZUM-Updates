@@ -1,0 +1,97 @@
+﻿<UserControl x:Class="DayZUM.V5.Views.EconomyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent" Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="ECONOMY CONTROL CENTER" FontSize="25" FontWeight="Bold" />
+            <TextBlock Text="Tune loot, events, and global economy values. Preview first; write only while the server is stopped."
+                       Foreground="{StaticResource MutedBrush}" Margin="0,5,0,16" TextWrapping="Wrap" />
+
+            <Border Style="{StaticResource RaisedCardStyle}" Background="#E00A1B2B" Padding="16" Margin="3,0,3,12">
+                <StackPanel>
+                    <TextBlock Text="MISSION ECONOMY DATABASE" FontWeight="Bold" FontSize="12" Foreground="{StaticResource AccentBrush}" />
+                    <DockPanel Margin="0,8,0,0">
+                        <Button Content="SCAN ECONOMY" Command="{Binding ScanCommand}" DockPanel.Dock="Right" Background="#245A77" />
+                        <TextBox Text="{Binding DatabaseDirectory, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" ToolTip="Path containing types.xml" />
+                    </DockPanel>
+                    <TextBlock Text="{Binding Status}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="4,8,4,0" />
+                    <TextBlock Text="Server must be stopped before saving. Scan is read-only." Foreground="#F4C987" FontSize="10" Margin="4,4,4,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource RaisedCardStyle}" Background="#DA102238" Padding="16" Margin="3,0,3,12">
+                <StackPanel>
+                    <TextBlock Text="PERCENTAGE TUNING &amp; SIMULATOR" FontWeight="Bold" FontSize="12" Foreground="{StaticResource AccentBrush}" />
+                    <TextBlock Text="Lower nominal targets make items less common; this is a CE target count, not a guaranteed spawn probability." Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="3,4,3,0"/>
+                    <WrapPanel Margin="0,8,0,0" VerticalAlignment="Center">
+                        <StackPanel Margin="3,0,12,0"><TextBlock Text="Loot nominal %" Foreground="{StaticResource MutedBrush}"/><TextBox Text="{Binding NominalPercent, UpdateSourceTrigger=PropertyChanged}" Width="82"/></StackPanel>
+                        <StackPanel Margin="3,0,12,0"><TextBlock Text="Loot min %" Foreground="{StaticResource MutedBrush}"/><TextBox Text="{Binding MinimumPercent, UpdateSourceTrigger=PropertyChanged}" Width="82"/></StackPanel>
+                        <StackPanel Margin="3,0,12,0"><TextBlock Text="Event nominal %" Foreground="{StaticResource MutedBrush}"/><TextBox Text="{Binding EventNominalPercent, UpdateSourceTrigger=PropertyChanged}" Width="82"/></StackPanel>
+                        <StackPanel Margin="3,0,12,0"><TextBlock Text="Global values %" Foreground="{StaticResource MutedBrush}"/><TextBox Text="{Binding GlobalValuePercent, UpdateSourceTrigger=PropertyChanged}" Width="82"/></StackPanel>
+                        <Button Content="PREVIEW PERCENTAGES" Command="{Binding ApplyPercentagesCommand}" VerticalAlignment="Bottom" />
+                        <Button Content="SAVE CHANGES" Command="{Binding SaveCommand}" Background="#1D6A62" VerticalAlignment="Bottom" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding SimulationSummary}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="4,9,4,0" />
+                </StackPanel>
+            </Border>
+
+            <TabControl Margin="3,0,3,10" Background="#D20D1D2D" BorderBrush="#496D86">
+                <TabItem Header="LOOT ITEMS">
+                    <DataGrid ItemsSource="{Binding Types}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="{Binding IsReadOnly}"
+                              MinHeight="300" MaxHeight="520" Margin="4" EnableRowVirtualization="True" EnableColumnVirtualization="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Class name" Binding="{Binding Name}" IsReadOnly="True" Width="2*"/>
+                            <DataGridTextColumn Header="Source" Binding="{Binding SourceLabel}" IsReadOnly="True" Width="1.2*"/>
+                            <DataGridTextColumn Header="Category" Binding="{Binding Category}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="Usage" Binding="{Binding Usage}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="Nominal" Binding="{Binding Nominal, UpdateSourceTrigger=LostFocus}" Width="90"/>
+                            <DataGridTextColumn Header="Min" Binding="{Binding Minimum, UpdateSourceTrigger=LostFocus}" Width="75"/>
+                            <DataGridTextColumn Header="Lifetime" Binding="{Binding Lifetime, UpdateSourceTrigger=LostFocus}" Width="90"/>
+                            <DataGridTextColumn Header="Restock" Binding="{Binding Restock, UpdateSourceTrigger=LostFocus}" Width="90"/>
+                            <DataGridTextColumn Header="Quant min" Binding="{Binding QuantityMinimum, UpdateSourceTrigger=LostFocus}" Width="90"/>
+                            <DataGridTextColumn Header="Quant max" Binding="{Binding QuantityMaximum, UpdateSourceTrigger=LostFocus}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="EVENTS">
+                    <DataGrid ItemsSource="{Binding Events}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="{Binding IsReadOnly}"
+                              MinHeight="300" MaxHeight="520" Margin="4" EnableRowVirtualization="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Event" Binding="{Binding Name}" IsReadOnly="True" Width="2*"/>
+                            <DataGridTextColumn Header="Source" Binding="{Binding SourceLabel}" IsReadOnly="True" Width="1.2*"/>
+                            <DataGridTextColumn Header="Nominal" Binding="{Binding Nominal}" Width="90"/>
+                            <DataGridTextColumn Header="Min" Binding="{Binding Minimum}" Width="75"/>
+                            <DataGridTextColumn Header="Max" Binding="{Binding Maximum}" Width="75"/>
+                            <DataGridTextColumn Header="Lifetime" Binding="{Binding Lifetime}" Width="90"/>
+                            <DataGridTextColumn Header="Restock" Binding="{Binding Restock}" Width="90"/>
+                            <DataGridCheckBoxColumn Header="Active" Binding="{Binding Active}" Width="75"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="GLOBAL VALUES">
+                    <DataGrid ItemsSource="{Binding Globals}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="{Binding IsReadOnly}"
+                              MinHeight="300" MaxHeight="520" Margin="4" EnableRowVirtualization="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Variable" Binding="{Binding Name}" IsReadOnly="True" Width="2*"/>
+                            <DataGridTextColumn Header="Source" Binding="{Binding SourceLabel}" IsReadOnly="True" Width="1.2*"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Type}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="Value" Binding="{Binding Value, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+
+            <Border Style="{StaticResource RaisedCardStyle}" Background="#D9122437" Padding="14" Margin="3,0,3,10">
+                <StackPanel>
+                    <TextBlock Text="SCAN WARNINGS" FontWeight="Bold" Foreground="#F4C987" />
+                    <ItemsControl ItemsSource="{Binding Warnings}">
+                        <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding Path=.}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="3,4"/></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="The simulator estimates XML targets only. It cannot predict live loot distribution, player demand, or prove that a mod's runtime economy is compatible."
+                               Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="3,8,3,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

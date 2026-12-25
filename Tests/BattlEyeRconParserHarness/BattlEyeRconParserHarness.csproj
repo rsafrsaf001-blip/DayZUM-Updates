@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/DayZUM.V5/Services/BattlEyeRconParser.cs" Link="Services/BattlEyeRconParser.cs" />
+    <None Update="Fixtures/players.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/bans.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

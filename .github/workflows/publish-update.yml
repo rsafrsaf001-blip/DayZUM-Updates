@@ -1,0 +1,74 @@
+name: Publish DayZ Ultimate Manager update
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout release source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Read version and publish self-contained EXE
+        id: build
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content "src/DayZUM.V5/DayZUM.V5.csproj"
+          $version = $project.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if (-not $version) { throw "Project version is missing." }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          dotnet publish "src/DayZUM.V5/DayZUM.V5.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/publish
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed: $LASTEXITCODE" }
+          $exe = "artifacts/publish/DayZ Ultimate Manager V5.exe"
+          if (-not (Test-Path $exe)) { throw "Published EXE is missing." }
+          Compress-Archive -LiteralPath $exe -DestinationPath "DayZUM-V5-$version-win-x64.zip" -Force
+          $hash = (Get-FileHash "DayZUM-V5-$version-win-x64.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = "${{ steps.build.outputs.version }}"
+          if ("${{ github.ref_type }}" -eq "tag") { $tag = "${{ github.ref_name }}" } else { $tag = "v$version" }
+          gh release create $tag "DayZUM-V5-$version-win-x64.zip" --title "DayZ Ultimate Manager V$version" --notes "Windows x64 self-contained update. The package contains only the manager EXE; server files and Workshop mods are not included."
+          if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed." }
+          "release_tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Publish update.json to main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: feed-repo
+          persist-credentials: true
+
+      - name: Write and commit update manifest
+        env:
+          VERSION: ${{ steps.build.outputs.version }}
+          SHA256: ${{ steps.build.outputs.sha256 }}
+          RELEASE_TAG: ${{ steps.release.outputs.release_tag }}
+        shell: pwsh
+        run: |
+          $packageUrl = "https://github.com/${{ github.repository }}/releases/download/$env:RELEASE_TAG/DayZUM-V5-$env:VERSION-win-x64.zip"
+          $manifest = [ordered]@{ version = $env:VERSION; packageUrl = $packageUrl; sha256 = $env:SHA256; releaseNotes = "DayZ Ultimate Manager V$env:VERSION. Windows x64 self-contained update." }
+          $path = Join-Path "feed-repo" "update.json"
+          $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $path -Encoding utf8
+          git -C feed-repo config user.name "github-actions[bot]"
+          git -C feed-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C feed-repo add update.json
+          git -C feed-repo commit -m "Publish update manifest $env:VERSION"
+          if ($LASTEXITCODE -eq 0) { git -C feed-repo push origin main }

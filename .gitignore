@@ -1,0 +1,9 @@
+﻿**/bin/
+**/obj/
+artifacts/
+.vs/
+*.user
+*.suo
+
+# Local build diagnostic snapshot (contains machine-specific paths)
+BUILD_DIAGNOSTICS.txt

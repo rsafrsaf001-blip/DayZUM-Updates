@@ -1,0 +1,91 @@
+﻿<UserControl x:Class="DayZUM.V5.Views.TimeMachineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}" Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="TIME MACHINE &amp; SAFE MODE" FontSize="25" FontWeight="Bold"/>
+            <TextBlock Text="Server-scoped snapshots with SHA-256 verification, a pre-restore checkpoint and rollback. Source code and the shared Steam Workshop library are never included."
+                       Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,7,0,16"/>
+
+            <Border Style="{StaticResource RaisedCardStyle}" Background="{StaticResource PanelBrush}" Padding="16" CornerRadius="12" Margin="3,0,3,12">
+                <StackPanel>
+                    <TextBlock Text="SNAPSHOT STORAGE" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text="{Binding SnapshotRoot}" TextWrapping="Wrap" Margin="0,6,0,10"/>
+                    <WrapPanel VerticalAlignment="Center">
+                        <TextBlock Text="Reason" VerticalAlignment="Center" Margin="3,0" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBox Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}" Width="180" MaxLength="48"/>
+                        <Button Content="CREATE SNAPSHOT" Command="{Binding CreateSnapshotCommand}" Background="#1D5570"/>
+                        <Button Content="OPEN SNAPSHOTS FOLDER" Command="{Binding OpenFolderCommand}"/>
+                        <TextBlock Text="Retention" VerticalAlignment="Center" Margin="12,0,3,0" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBox Text="{Binding RetentionCount, UpdateSourceTrigger=PropertyChanged}" Width="55" MaxLength="2"/>
+                        <Button Content="SAVE RETENTION" Command="{Binding SaveRetentionCommand}"/>
+                    </WrapPanel>
+                    <TextBlock Text="Default retention is 10 snapshots. The oldest snapshots are removed only after a new snapshot is fully finalized. Partial copies and skipped files are recorded in manifest.json."
+                               Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="4,7,4,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource RaisedCardStyle}" Background="{StaticResource PanelBrush}" Padding="14" CornerRadius="12" Margin="3,0,3,12">
+                <StackPanel>
+                    <DockPanel Margin="2,0,2,8">
+                        <TextBlock Text="AVAILABLE SNAPSHOTS" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                        <Button Content="REFRESH" Command="{Binding RefreshCommand}" DockPanel.Dock="Right"/>
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding Snapshots}" SelectedItem="{Binding SelectedSnapshot, Mode=TwoWay}"
+                              AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                              SelectionMode="Single" MinHeight="190" MaxHeight="340">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Snapshot" Binding="{Binding FolderName}" Width="2*"/>
+                            <DataGridTextColumn Header="Created" Binding="{Binding CreatedAt, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*"/>
+                            <DataGridTextColumn Header="Files" Binding="{Binding FileCount}" Width="65"/>
+                            <DataGridTextColumn Header="Size (bytes)" Binding="{Binding TotalBytes}" Width="110"/>
+                            <DataGridTextColumn Header="Skipped" Binding="{Binding SkippedCount}" Width="70"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="1.3*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Text="Compare first: the manager hashes current files against the snapshot manifest and shows only paths, states and short hash prefixes. It never displays file contents or secret values. Restore requires the server to be stopped and a comparison of the currently selected snapshot. Every restore creates a complete pre-restore snapshot, verifies payload hashes, writes through temporary files, and attempts rollback if replacement fails. New files not in the selected snapshot are not deleted."
+                               Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="4,8,4,6"/>
+                    <WrapPanel>
+                        <Button Content="COMPARE SELECTED SNAPSHOT" Command="{Binding CompareSnapshotCommand}" Background="#1D5570"/>
+                        <Button Content="RESTORE SELECTED SNAPSHOT" Command="{Binding RestoreSnapshotCommand}" Background="#633D49"/>
+                    </WrapPanel>
+                    <Border Background="#111D2B" BorderBrush="#42627C" BorderThickness="1" CornerRadius="8" Padding="10" Margin="2,8,2,4">
+                        <StackPanel>
+                            <TextBlock Text="SNAPSHOT DIFFERENCE PREVIEW" Foreground="{StaticResource AccentBrush}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding ComparisonSummary}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,8"/>
+                            <DataGrid ItemsSource="{Binding ComparisonRows}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" MaxHeight="240" MinHeight="80">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="110"/>
+                                    <DataGridTextColumn Header="Relative path" Binding="{Binding RelativePath}" Width="2*"/>
+                                    <DataGridTextColumn Header="Current state" Binding="{Binding State}" Width="130"/>
+                                    <DataGridTextColumn Header="Snapshot bytes" Binding="{Binding SnapshotBytes}" Width="110"/>
+                                    <DataGridTextColumn Header="SHA-256 prefix" Binding="{Binding Sha256Prefix}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource RaisedCardStyle}" Background="{StaticResource PanelBrush}" Padding="16" CornerRadius="12" Margin="3,0,3,12">
+                <StackPanel>
+                    <TextBlock Text="SAFE MODE · LAST KNOWN GOOD" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text="{Binding LastKnownGoodPath}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="2,6,2,8"/>
+                    <WrapPanel>
+                        <Button Content="MARK CURRENT SETTINGS AS LAST KNOWN GOOD" Command="{Binding MarkLastKnownGoodCommand}" Background="#1D5570"/>
+                        <Button Content="PREVIEW &amp; RESTORE LAST KNOWN GOOD" Command="{Binding RestoreLastKnownGoodCommand}" Background="#315A47"/>
+                        <Button Content="PREVIEW &amp; APPLY SAFE BASELINE" Command="{Binding ApplySafeBaselineCommand}" Background="#633D49"/>
+                    </WrapPanel>
+                    <TextBlock Text="Last Known Good is a single user-confirmed settings checkpoint created only while the configured server process is running. Safe baseline disables active mod registrations, RCon, daily maintenance while preserving core server paths and ports. Both changes show a comparison and require confirmation. No server files are modified by Safe Mode."
+                               Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="4,8,4,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#302B2333" BorderBrush="#8B7044" BorderThickness="1" CornerRadius="10" Padding="13" Margin="3,0,3,8">
+                <TextBlock Text="{Binding Status}" Foreground="#F2D7A6" TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

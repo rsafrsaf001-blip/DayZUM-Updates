@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DayZUM.V5</RootNamespace>
+    <AssemblyName>DayZ Ultimate Manager V5</AssemblyName>
+    <Version>5.1.1.0</Version>
+    <AssemblyVersion>5.1.1.0</AssemblyVersion>
+    <FileVersion>5.1.1.0</FileVersion>
+    <Product>DayZ Ultimate Manager V5</Product>
+    <Company>Al-Mutairi</Company>
+    <Authors>Al-Mutairi</Authors>
+    <Description>DayZ server management and diagnostics - Al-Mutairi</Description>
+    <ApplicationIcon>Assets\dayzum-emblem.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\dayzum-emblem.ico" />
+    <EmbeddedResource Include="..\..\LegacyV4\DayZ_Ultimate_Manager_V4\Data\manager.config.json" LogicalName="DayZUM.V5.Legacy.manager.config.json" />
+    <Resource Include="Assets\Economy_Skyline_Background.jpg" />
+  </ItemGroup>
+</Project>

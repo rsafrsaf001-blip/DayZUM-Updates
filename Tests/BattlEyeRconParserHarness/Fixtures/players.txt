@@ -1,0 +1,6 @@
+Players on server:
+[#] [IP Address]:[Port] [Ping] [GUID] [Name]
+---------------------------------------------------------------
+0 127.0.0.1:2304 42 0123456789ABCDEF0123456789ABCDEF(OK) Player One
+1 127.0.0.1:2305 67 FEDCBA9876543210FEDCBA9876543210 Player Two (Lobby)
+(2 players in total)

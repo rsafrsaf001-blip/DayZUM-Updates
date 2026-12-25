@@ -1,0 +1,46 @@
+﻿<UserControl
+             xmlns:loc="clr-namespace:DayZUM.V5.Localization" x:Class="DayZUM.V5.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{StaticResource BackgroundBrush}" Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <TextBlock Text="{loc:Loc S006}" FontSize="26" FontWeight="Bold"/>
+            <TextBlock Text="{loc:Loc S007}" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,16"/>
+<Border Style="{StaticResource RaisedCardStyle}" Background="{StaticResource PanelBrush}" Padding="16" CornerRadius="12" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc S566}" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="3,0,3,6"/>
+                    <ComboBox SelectedValue="{Binding Language, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Tag" Width="170" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="English" Tag="en-US"/>
+                        <ComboBoxItem Content="العربية" Tag="ar-SA"/>
+                    </ComboBox>
+                    <TextBlock Text="{loc:Loc S008}"/><TextBox Text="{Binding ServerExecutablePath, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{loc:Loc S009}" Margin="0,8,0,0"/><TextBox Text="{Binding ClientExecutablePath, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{loc:Loc S010}" Margin="0,8,0,0"/><TextBox Text="{Binding ServerConfigFile, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{loc:Loc S011}" Margin="0,8,0,0"/><TextBox Text="{Binding ProfilesDirectory, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{loc:Loc S012}" Margin="0,8,0,0"/><TextBox Text="{Binding WorkshopDirectory, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{loc:Loc S013}" Margin="0,8,0,0"/><TextBox Text="{Binding BattleEyeDirectory, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource RaisedCardStyle}" Background="{StaticResource PanelBrush}" Padding="16" CornerRadius="12" Margin="4">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc S014}"/><TextBox Text="{Binding ServerPort, UpdateSourceTrigger=PropertyChanged}" Width="130" HorizontalAlignment="Left"/>
+                    <TextBlock Text="{loc:Loc S015}" Margin="0,8,0,0"/><TextBox Text="{Binding GameLaunchDelaySeconds, UpdateSourceTrigger=PropertyChanged}" Width="130" HorizontalAlignment="Left"/>
+                    <TextBlock Text="{loc:Loc S016}" Margin="0,8,0,0"/><TextBox Text="{Binding ServerExtraArguments, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="{loc:Loc S017}" Margin="0,8,0,0"/><TextBox Text="{Binding ClientArguments, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource RaisedCardStyle}" Background="{StaticResource PanelBrush}" Padding="16" CornerRadius="12" Margin="4">
+                <StackPanel>
+                    <CheckBox Content="{loc:Loc S018}" IsChecked="{Binding RconEnabled}" Foreground="{StaticResource TextBrush}" Margin="2,6"/>
+                    <TextBlock Text="{loc:Loc S019}"/><TextBox Text="{Binding RconHost, Mode=OneWay}" IsReadOnly="True"/><TextBlock Text="RCon is restricted to this PC (127.0.0.1). BattlEye RCon traffic is not encrypted; remote hosts are blocked in this build." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="3,4,3,8"/>
+                    <TextBlock Text="{loc:Loc S020}"/><TextBox Text="{Binding RconPort, UpdateSourceTrigger=PropertyChanged}" Width="130" HorizontalAlignment="Left"/>
+                    <TextBlock Text="{loc:Loc S021}" Margin="0,8,0,0"/>
+                    <PasswordBox x:Name="RconPasswordBox" PasswordChanged="RconPasswordBox_PasswordChanged" Margin="3" Padding="8" Background="#0E1B2A" Foreground="White" BorderBrush="#35536B"/>
+                    <TextBlock Text="{loc:Loc S022}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="3,6"/>
+                </StackPanel>
+            </Border>
+            <WrapPanel><Button Content="{loc:Loc S023}" Command="{Binding SaveCommand}" Background="#1D5570"/><Button Content="{loc:Loc S024}" Command="{Binding ImportV4Command}"/></WrapPanel>
+            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="{StaticResource AccentBrush}" Margin="8,12,8,4"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

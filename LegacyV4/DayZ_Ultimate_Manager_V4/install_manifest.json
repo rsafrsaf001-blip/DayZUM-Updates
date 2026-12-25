@@ -1,0 +1,9 @@
+﻿{
+  "ProductId": "DayZUltimateManager",
+  "Version": "4.0.0-dev.16.1.8",
+  "BuildType": "Development",
+  "BaseStableSource": "4.0.0-dev.12.6",
+  "PreviousDevelopmentBase": "4.0.0-dev.16.1.7",
+  "InstallModes": ["FreshInstall", "InPlaceUpgrade"],
+  "Note": "DEV.16.1.8 comprehensive fixes. The standalone installer supports clean installation without a previous manager folder and in-place upgrades when an existing installation is selected."
+}
