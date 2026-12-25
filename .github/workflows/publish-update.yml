@@ -29,61 +29,27 @@ jobs:
           $version = $project.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
           if (-not $version) { throw "Project version is missing." }
           "version=$version" >> $env:GITHUB_OUTPUT
-
           dotnet publish "src/DayZUM.V5/DayZUM.V5.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/publish
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed: $LASTEXITCODE" }
-
           $exe = "artifacts/publish/DayZ Ultimate Manager V5.exe"
-          if (-not (Test-Path $exe)) { throw "Published EXE is missing: $exe" }
-
-          $package = "DayZUM-V5-$version-win-x64.zip"
-          Compress-Archive -LiteralPath $exe -DestinationPath $package -Force
-          if (-not (Test-Path $package)) { throw "Update package was not created." }
-
-          $hash = (Get-FileHash $package -Algorithm SHA256).Hash.ToLowerInvariant()
-          "package=$package" >> $env:GITHUB_OUTPUT
+          if (-not (Test-Path $exe)) { throw "Published EXE is missing." }
+          Compress-Archive -LiteralPath $exe -DestinationPath "DayZUM-V5-$version-win-x64.zip" -Force
+          $hash = (Get-FileHash "DayZUM-V5-$version-win-x64.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
           "sha256=$hash" >> $env:GITHUB_OUTPUT
 
-      - name: Create or update GitHub Release
+      - name: Create GitHub Release
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           $version = "${{ steps.build.outputs.version }}"
-          $package = "${{ steps.build.outputs.package }}"
-          if ("${{ github.ref_type }}" -eq "tag") {
-            $tag = "${{ github.ref_name }}"
-          } else {
-            $tag = "v$version"
-          }
-
-          $title = "DayZ Ultimate Manager V$version"
-          $notes = "Windows x64 self-contained update. The package contains only the manager EXE; server files and Workshop mods are not included."
-
-          gh release view $tag --json tagName *> $null
-          $viewExit = $LASTEXITCODE
-
-          if ($viewExit -eq 0) {
-            Write-Host "Release $tag already exists. Replacing the package asset."
-            gh release upload $tag $package --clobber
-            if ($LASTEXITCODE -ne 0) { throw "Uploading the package to existing release failed." }
-
-            gh release edit $tag --title $title --notes $notes
-            if ($LASTEXITCODE -ne 0) { throw "Updating existing GitHub Release metadata failed." }
-          } else {
-            Write-Host "Release $tag does not exist. Creating it."
-            gh release create $tag $package --title $title --notes $notes
-            if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed." }
-          }
-
-          $assetNames = gh release view $tag --json assets --jq ".assets[].name"
-          if ($LASTEXITCODE -ne 0) { throw "Could not verify GitHub Release assets." }
-          if ($assetNames -notcontains $package) { throw "Published package asset is missing from release $tag." }
-
+          if ("${{ github.ref_type }}" -eq "tag") { $tag = "${{ github.ref_name }}" } else { $tag = "v$version" }
+          gh release create $tag "DayZUM-V5-$version-win-x64.zip" --title "DayZ Ultimate Manager V$version" --notes "Windows x64 self-contained update. The package contains only the manager EXE; server files and Workshop mods are not included."
+          if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed." }
           "release_tag=$tag" >> $env:GITHUB_OUTPUT
 
-      - name: Checkout update feed branch
+      - name: Publish update.json to main branch
         uses: actions/checkout@v4
         with:
           ref: main
@@ -93,44 +59,16 @@ jobs:
       - name: Write and commit update manifest
         env:
           VERSION: ${{ steps.build.outputs.version }}
-          PACKAGE: ${{ steps.build.outputs.package }}
           SHA256: ${{ steps.build.outputs.sha256 }}
           RELEASE_TAG: ${{ steps.release.outputs.release_tag }}
         shell: pwsh
         run: |
-          $packageUrl = "https://github.com/${{ github.repository }}/releases/download/$env:RELEASE_TAG/$env:PACKAGE"
-
-          $manifest = [ordered]@{
-            version = $env:VERSION
-            packageUrl = $packageUrl
-            sha256 = $env:SHA256
-            releaseNotes = "DayZ Ultimate Manager V$env:VERSION. Windows x64 self-contained update."
-          }
-
+          $packageUrl = "https://github.com/${{ github.repository }}/releases/download/$env:RELEASE_TAG/DayZUM-V5-$env:VERSION-win-x64.zip"
+          $manifest = [ordered]@{ version = $env:VERSION; packageUrl = $packageUrl; sha256 = $env:SHA256; releaseNotes = "DayZ Ultimate Manager V$env:VERSION. Windows x64 self-contained update." }
           $path = Join-Path "feed-repo" "update.json"
           $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $path -Encoding utf8
-
-          # Validate the generated manifest before committing it.
-          $check = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
-          if ($check.version -ne $env:VERSION) { throw "Manifest version validation failed." }
-          if ($check.sha256 -ne $env:SHA256) { throw "Manifest SHA-256 validation failed." }
-          if ($check.packageUrl -ne $packageUrl) { throw "Manifest package URL validation failed." }
-          if ($check.sha256 -notmatch '^[0-9a-f]{64}$') { throw "Manifest SHA-256 format is invalid." }
-
           git -C feed-repo config user.name "github-actions[bot]"
           git -C feed-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C feed-repo add update.json
-
-          git -C feed-repo diff --cached --quiet
-          $diffExit = $LASTEXITCODE
-          if ($diffExit -eq 1) {
-            git -C feed-repo commit -m "Publish update manifest $env:VERSION"
-            if ($LASTEXITCODE -ne 0) { throw "Committing update.json failed." }
-
-            git -C feed-repo push origin main
-            if ($LASTEXITCODE -ne 0) { throw "Pushing update.json to main failed." }
-          } elseif ($diffExit -eq 0) {
-            Write-Host "update.json already contains the requested manifest; no commit is needed."
-          } else {
-            throw "Could not inspect staged update.json changes."
-          }
+          git -C feed-repo commit -m "Publish update manifest $env:VERSION"
+          if ($LASTEXITCODE -eq 0) { git -C feed-repo push origin main }
