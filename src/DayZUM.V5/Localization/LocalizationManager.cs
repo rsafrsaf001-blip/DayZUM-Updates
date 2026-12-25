@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -14,7 +14,7 @@ public sealed class LocalizationManager : INotifyPropertyChanged
         ["S002"] = ("ULTIMATE MANAGER V5", "ULTIMATE MANAGER V5"),
         ["S003"] = ("ULTIMATE · BALANCED", "ULTIMATE · BALANCED"),
         ["S004"] = ("© المطيري — جميع الحقوق محفوظة", "© Al-Mutairi — All rights reserved"),
-        ["S005"] = ("V5.1.1.1 · DAYZ ULTIMATE MANAGER", "V5.1.1.1 · DAYZ ULTIMATE MANAGER"),
+        ["S005"] = ("V5.1.1.2 · DAYZ ULTIMATE MANAGER", "V5.1.1.2 · DAYZ ULTIMATE MANAGER"),
         ["S006"] = ("الإعدادات والحماية", "Settings & Security"),
         ["S007"] = ("أدخل مسارات التثبيت. لا تغيّر ملفات DayZ من هذه الصفحة.", "Configure installation paths. This page does not modify DayZ files."),
         ["S008"] = ("مسار DayZServer_x64.exe", "DayZServer_x64.exe path"),

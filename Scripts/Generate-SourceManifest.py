@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import hashlib
 import json
 import re
@@ -66,7 +66,7 @@ if verify_script.exists():
 manifest = {
     **existing,
     "schemaVersion": 1,
-    "projectVersion": "5.1.1.1",
+    "projectVersion": "5.1.1.2",
     "generatedUtc": datetime.now(timezone.utc).isoformat(),
     "fileCount": len(files),
     "sourceFileCount": len(files),

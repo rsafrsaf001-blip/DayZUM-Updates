@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Net;
@@ -17,7 +17,7 @@ public sealed record UpdateCheckResult(bool Success, bool UpdateAvailable, strin
 public sealed class UpdateService
 {
     public const string DefaultFeedUrl = UpdateFeedDefaults.DefaultFeedUrl;
-    public static string CurrentVersion => typeof(UpdateService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.1";
+    public static string CurrentVersion => typeof(UpdateService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.2";
     public const string MainExecutableName = "DayZ Ultimate Manager V5.exe";
     private const long MaxManifestBytes = 256 * 1024;
     private const long MaxPackageBytes = 250L * 1024 * 1024;

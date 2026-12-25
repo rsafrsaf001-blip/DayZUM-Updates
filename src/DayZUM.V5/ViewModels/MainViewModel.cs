@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Data;
@@ -37,7 +37,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         _dailyMaintenanceScheduler = new DailyMaintenanceScheduler(settings, configuration, _intelligence);
         _economyService = new EconomyService(() => _server.GetServerSnapshot().Running);
         _updateService = new UpdateService();
-        _timeMachineService = new TimeMachineService(configuration.SettingsPath);
+        _timeMachineService = new TimeMachineService(configuration.SettingsPath, serverRunning: () => _server.GetServerSnapshot().Running);
         _safeModeService = new SafeModeService();
         _desktopNotifications = new DesktopNotificationService(settings);
         _investigatorService = new AutomatedInvestigatorService(server, _timeMachineService, settings);

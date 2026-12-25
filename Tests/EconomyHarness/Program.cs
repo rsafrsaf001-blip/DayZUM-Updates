@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using DayZUM.V5.Services;
 
 var root = Path.Combine(Path.GetTempPath(), "DayZUM-Economy-Harness", Guid.NewGuid().ToString("N"));
@@ -59,6 +59,7 @@ try
     if (global.Value != 300m || !global.SourceLabel.StartsWith("Custom", StringComparison.Ordinal))
         throw new InvalidOperationException("Registered custom global value did not override the base value.");
 
+    var originalTypesXml = await File.ReadAllTextAsync(Path.Combine(custom, "types_mod.xml"));
     apple.Minimum = 8; // The field was absent from the partial custom override and must be inserted safely.
     global.Value = 350m;
     var convoy = scan.Events.Single(x => x.Name == "ModConvoy");
@@ -70,7 +71,12 @@ try
     var savedEvents = await File.ReadAllTextAsync(Path.Combine(custom, "events_mod.xml"));
     if (!savedTypes.Contains("<min>8</min>", StringComparison.Ordinal) || !savedGlobals.Contains("value=\"350\"", StringComparison.Ordinal) || !savedEvents.Contains("<nominal>3</nominal>", StringComparison.Ordinal))
         throw new InvalidOperationException("Economy changes were not written to their registered custom files.");
-    if (Directory.EnumerateFiles(mission, "*.rollback", SearchOption.AllDirectories).Any() || Directory.EnumerateFiles(mission, "*.staging", SearchOption.AllDirectories).Any())
+    var previousTypes = await File.ReadAllTextAsync(Path.Combine(custom, "types_mod.xml.previous"));
+    if (!string.Equals(previousTypes, originalTypesXml, StringComparison.Ordinal))
+        throw new InvalidOperationException("Economy did not retain the exact pre-change XML in its single .previous file.");
+    if (Directory.EnumerateFiles(mission, "*.previous", SearchOption.AllDirectories).Count() != 3)
+        throw new InvalidOperationException("Economy should retain exactly one previous version per changed XML file.");
+    if (Directory.EnumerateFiles(mission, "*.rollback", SearchOption.AllDirectories).Any() || Directory.EnumerateFiles(mission, "*.staging", SearchOption.AllDirectories).Any() || Directory.EnumerateFiles(mission, "*.previous-staging", SearchOption.AllDirectories).Any())
         throw new InvalidOperationException("Temporary economy transaction files were left behind after success.");
 
     if (!UpdateService.IsValidFeedUrl("https://updates.example.invalid/manifest.json") || UpdateService.IsValidFeedUrl("http://updates.example.invalid/manifest.json"))

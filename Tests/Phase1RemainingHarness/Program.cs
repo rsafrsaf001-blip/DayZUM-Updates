@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using DayZUM.V5.Models;
 using DayZUM.V5.Services;
@@ -107,6 +107,12 @@ try
     await File.WriteAllTextAsync(Path.Combine(tamperedSnapshotPath, "manifest.json"), tamperedManifest.ToJsonString());
     var tamperedComparison = await timeMachine.CompareSnapshotAsync(settings, tamperedSnapshotName);
     Require(!tamperedComparison.Success, "Time Machine rejects tampered manifest storage paths before reading or restoring payloads");
+
+    var blockedTimeMachine = new TimeMachineService(settingsPath, snapshots, serverRunning: () => true);
+    var configBeforeBlockedRestore = await File.ReadAllTextAsync(config);
+    var blockedRestore = await blockedTimeMachine.RestoreSnapshotAsync(settings, createdSnapshotFolderName);
+    Require(!blockedRestore.Success && (await File.ReadAllTextAsync(config)) == configBeforeBlockedRestore,
+        "Time Machine service itself blocks restore while the server is running before changing any files");
 
     var restored = await timeMachine.RestoreSnapshotAsync(settings, createdSnapshotFolderName);
     Require(restored.Success, "Time Machine restore creates a complete pre-restore snapshot and restores validated payloads");

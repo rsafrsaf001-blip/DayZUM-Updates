@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DayZUM.V5.Models;
@@ -19,13 +19,21 @@ public sealed class TimeMachineService
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
     private readonly string _settingsPath;
     private readonly string _snapshotRoot;
+    private readonly Func<bool>? _serverRunning;
     private readonly SemaphoreSlim _operationGate = new(1, 1);
 
-    public TimeMachineService(string settingsPath, string? snapshotRoot = null)
+    public TimeMachineService(string settingsPath, string? snapshotRoot = null, Func<bool>? serverRunning = null)
     {
         _settingsPath = Path.GetFullPath(settingsPath);
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         _snapshotRoot = Path.GetFullPath(snapshotRoot ?? Path.Combine(local, "Almutairi", "DayZ Ultimate Manager V5", "Snapshots"));
+        _serverRunning = serverRunning;
+    }
+
+    private bool IsServerRunningOrUnknown()
+    {
+        try { return _serverRunning?.Invoke() == true; }
+        catch { return true; } // Fail closed if server state cannot be verified.
     }
 
     public string SnapshotRoot => _snapshotRoot;
@@ -53,7 +61,7 @@ public sealed class TimeMachineService
             {
                 CreatedAt = created,
                 Reason = safeReason,
-                ProductVersion = typeof(TimeMachineService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.1",
+                ProductVersion = typeof(TimeMachineService).Assembly.GetName().Version?.ToString(4) ?? "5.1.1.2",
                 Files = new List<SnapshotFileInfo>(),
                 Skipped = new List<SnapshotSkippedFile>()
             };
@@ -178,6 +186,8 @@ public sealed class TimeMachineService
     public async Task<SnapshotOperationResult> RestoreSnapshotAsync(AppSettings settings, string snapshotFolderName, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        if (IsServerRunningOrUnknown())
+            return new(false, "Snapshot restore is blocked while the DayZ server is running or its state cannot be verified. Stop the server and retry.");
         if (string.IsNullOrWhiteSpace(snapshotFolderName) || snapshotFolderName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || snapshotFolderName.Contains("..", StringComparison.Ordinal))
             return new(false, "The selected snapshot name is invalid.");
         var gateEntered = false;
@@ -229,6 +239,8 @@ public sealed class TimeMachineService
             if (!preRestore.Success) return new(false, "Restore was cancelled because the automatic pre-restore snapshot failed: " + preRestore.Message);
             if (preRestore.IsPartial)
                 return new(false, "Restore was cancelled because the automatic pre-restore snapshot is partial. Review its manifest and make the missing files available before retrying.", preRestore.SnapshotPath, true);
+            if (IsServerRunningOrUnknown())
+                return new(false, "Restore was cancelled because the DayZ server started or its state became unavailable. No restore files were changed.", preRestore.SnapshotPath);
 
             await _operationGate.WaitAsync(cancellationToken);
             gateEntered = true;
@@ -240,6 +252,8 @@ public sealed class TimeMachineService
                 foreach (var item in restoreItems.OrderBy(x => x.File.Category == "manager-settings" ? 1 : 0))
                 {
                     cancellationToken.ThrowIfCancellationRequested();
+                    if (IsServerRunningOrUnknown())
+                        throw new InvalidOperationException("Restore stopped because the DayZ server started or its state could not be verified.");
                     var destination = item.Destination;
                     Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
                     var existed = File.Exists(destination);

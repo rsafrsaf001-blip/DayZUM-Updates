@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
@@ -287,18 +287,37 @@ public sealed class EconomyService
     {
         var originals = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
         var staged = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var stagedPrevious = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var replaced = new List<string>();
         try
         {
+            // Stage every new XML document and its single retained pre-change version before
+            // replacing any live file. The .previous file is overwritten on the next edit;
+            // no accumulating backup folders are created.
             foreach (var pair in documents)
             {
                 originals[pair.Key] = File.ReadAllBytes(pair.Key);
                 var directory = Path.GetDirectoryName(pair.Key) ?? throw new IOException("Economy file directory is unavailable.");
-                var temp = Path.Combine(directory, "." + Path.GetFileName(pair.Key) + "." + Guid.NewGuid().ToString("N") + ".staging");
+                var token = Guid.NewGuid().ToString("N");
+                var temp = Path.Combine(directory, "." + Path.GetFileName(pair.Key) + "." + token + ".staging");
+                var previousTemp = Path.Combine(directory, "." + Path.GetFileName(pair.Key) + "." + token + ".previous-staging");
+                var previousPath = pair.Key + ".previous";
+                if (File.Exists(previousPath) && (File.GetAttributes(previousPath) & FileAttributes.ReparsePoint) != 0)
+                    throw new IOException("An economy previous-version path is a reparse point; no files were changed.");
                 using (var writer = XmlWriter.Create(temp, new XmlWriterSettings { Encoding = new UTF8Encoding(false), Indent = true, NewLineHandling = NewLineHandling.Entitize }))
                     pair.Value.Save(writer);
+                File.WriteAllBytes(previousTemp, originals[pair.Key]);
                 staged[pair.Key] = temp;
+                stagedPrevious[pair.Key] = previousTemp;
             }
+
+            // Commit the one-per-file previous versions first. If this phase fails, live XML is untouched.
+            foreach (var pair in stagedPrevious)
+            {
+                ensureServerStopped();
+                File.Move(pair.Value, pair.Key + ".previous", overwrite: true);
+            }
+
             foreach (var pair in staged)
             {
                 ensureServerStopped();
@@ -323,6 +342,7 @@ public sealed class EconomyService
         finally
         {
             foreach (var temp in staged.Values) TryDelete(temp);
+            foreach (var temp in stagedPrevious.Values) TryDelete(temp);
         }
     }
 

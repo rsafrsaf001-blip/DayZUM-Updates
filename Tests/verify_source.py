@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json
 import re
 import shutil
@@ -354,7 +354,7 @@ check('Sidebar scrollbar is hidden while ScrollViewer remains enabled for mouse-
 check('Main navigation has no selected glow border, cyan rail, or bevel overlay', all(token not in nav_style for token in ['SelectedShadow','SelectedGloss','SelectedTopBevel','SelectedBottomBevel','ActiveRail']))
 check('Navigation hover does not scale, translate, or apply effects to text', 'RenderTransform' not in nav_style and 'Effect' not in nav_style and 'IsMouseOver' in nav_style)
 check('Background is fixed 3D skyline artwork without blur or motion effects', 'Economy_Skyline_Background.jpg' in main_xaml and 'Stretch="UniformToFill"' in main_xaml and 'BlurEffect' not in main_xaml and 'TranslateTransform' not in main_xaml)
-check('Version label is centralized and reflects the integrated release', 'BuildLabel' in main_vm and 'INTEGRATED EDITION' in main_vm and '<Version>5.1.1.1</Version>' in read(csproj))
+check('Version label is centralized and reflects the integrated release', 'BuildLabel' in main_vm and 'INTEGRATED EDITION' in main_vm and '<Version>5.1.1.2</Version>' in read(csproj))
 
 
 # BUILD 16: reliability, settings integrity, process safety, RCon restrictions, and bounded scans.
@@ -637,6 +637,13 @@ check('Time Machine verifies payload SHA-256 before restore and compares current
       'ComputeSha256Async(source, cancellationToken)' in time_machine and 'CompareSnapshotAsync' in time_machine_vm and '_comparisonCanRestore = result.Unavailable == 0' in time_machine_vm)
 check('Time Machine requires a full pre-restore snapshot and stages rollback data',
       'CreateSnapshotAsync(settings, "pre-restore"' in time_machine and 'RollBackChangesAsync' in time_machine and '.rollback-' in time_machine)
+check('Time Machine service-level restore guard blocks while server is running or status is unknown',
+      'Func<bool>? serverRunning = null' in time_machine and 'IsServerRunningOrUnknown()' in time_machine
+      and 'Snapshot restore is blocked while the DayZ server is running' in time_machine
+      and 'serverRunning: () => _server.GetServerSnapshot().Running' in main_vm)
+check('Phase 1 harness exercises the service-level Time Machine running-server guard',
+      'blockedTimeMachine' in read(phase_harness_program) and 'blockedRestore' in read(phase_harness_program)
+      and 'service itself blocks restore while the server is running' in read(phase_harness_program))
 check('Time Machine blocks traversal and reparse-point paths including manifests',
       'HasReparsePointInPath' in time_machine and 'HasReparsePointBetween(snapshotPath, manifestPath)' in time_machine and 'IsSafeManifestRelativePath' in time_machine)
 check('Time Machine manifest input validates category, paths, hash and bounded counts',
@@ -733,7 +740,7 @@ except Exception as exc:
 manifest = json.loads(read(ROOT / 'SOURCE_MANIFEST.json'))
 ps_gate_text = read(ROOT / 'Scripts' / 'Check-Source.ps1')
 ps_count_match = re.search(r'\$phaseManifest17\.staticVerification\.sourceChecksPassed -ne (\d+)', ps_gate_text)
-check('Integrated source manifest includes V5.1 version, tracked paths and SHA-256 integrity hashes', manifest.get('projectVersion') == '5.1.1.1' and isinstance(manifest.get('files'), list) and isinstance(manifest.get('hashes'), list) and len(manifest.get('files')) == len(manifest.get('hashes')) and manifest.get('fileCount') == len(manifest.get('files')))
+check('Integrated source manifest includes V5.1 version, tracked paths and SHA-256 integrity hashes', manifest.get('projectVersion') == '5.1.1.2' and isinstance(manifest.get('files'), list) and isinstance(manifest.get('hashes'), list) and len(manifest.get('files')) == len(manifest.get('hashes')) and manifest.get('fileCount') == len(manifest.get('files')))
 
 
 # Integrated V5.1 functionality: economy, updates, images, simplified diagnostics and fixed 3D background.
@@ -755,6 +762,12 @@ check('Economy editor supports editable global economy values', 'ItemsSource="{B
 check('Economy percentage preview models loot, events and global value changes before write', all(token in economy_vm for token in ['NominalPercent','MinimumPercent','EventNominalPercent','GlobalValuePercent','Preview only','No file has been written']))
 check('Economy writes are blocked while running and require explicit confirmation', 'ServerRunning' in economy_vm and 'Stop it before applying economy changes' in economy_vm and 'MessageBox.Show' in economy_vm and 'MessageBoxButton.YesNo' in economy_vm)
 check('Economy editor stages all XML files and rolls back replaced files in memory on failure', 'AtomicWriteSet' in economy_service and 'originals' in economy_service and '.rollback' in economy_service and 'File.Move(pair.Value, pair.Key, overwrite: true)' in economy_service)
+check('Economy editor retains exactly one persistent pre-change XML version per changed file',
+      'stagedPrevious' in economy_service and 'pair.Key + ".previous"' in economy_service
+      and 'is a reparse point; no files were changed.' in economy_service)
+check('Economy harness verifies persistent previous XML content and one-deep retention',
+      'types_mod.xml.previous' in read(ROOT / 'Tests' / 'EconomyHarness' / 'Program.cs')
+      and 'originalTypesXml' in read(ROOT / 'Tests' / 'EconomyHarness' / 'Program.cs'))
 check('Economy service independently rechecks server state before each file replacement', 'EnsureServerStopped' in economy_service and 'ensureServerStopped();' in economy_service and 'new EconomyService(() => _server.GetServerSnapshot().Running)' in read(PROJECT / 'ViewModels' / 'MainViewModel.cs'))
 check('Economy type and event values have explicit non-negative upper bounds while DayZ quantity -1 sentinel remains supported', 'InRange(item.Lifetime, 0, 1_000_000' in economy_service and 'InRange(item.QuantityMinimum, -1, 100' in economy_service and 'InRange(item.Maximum, 0, 1_000_000' in economy_service)
 check('Updater ZIP staging runs off the WPF UI thread', 'await Task.Run(() =>' in update_vm and '_updates.StartInstall(_verifiedPackagePath' in update_vm)
@@ -774,6 +787,11 @@ workflow_text = read(ROOT / '.github' / 'workflows' / 'publish-update.yml')
 check('Update Center defaults to the owner public GitHub manifest URL', 'rsafrsaf001-blip/DayZUM-Updates/main/update.json' in read(PROJECT / 'Models' / 'UpdateFeedDefaults.cs') and 'UpdateFeedDefaults.DefaultFeedUrl' in settings_model_text)
 check('Install action is enabled after a newer manifest is checked and downloads package during execution', '() => !IsBusy && HasUpdate' in update_vm_text and 'DownloadVerifiedPackageAsync(_manifest)' in update_vm_text)
 check('GitHub Actions builds, hashes and publishes a Windows x64 release and update manifest', 'dotnet publish' in workflow_text and 'Get-FileHash' in workflow_text and 'gh release create' in workflow_text and 'update.json' in workflow_text)
+check('GitHub Actions blocks publication unless source manifest, PowerShell checks, executable harnesses and warning-free Release build pass',
+      'Scripts\\\\Check-Source.ps1' in workflow_text and 'dotnet build' in workflow_text and '-warnaserror' in workflow_text)
+check('GitHub Actions updates an existing versioned Release asset instead of failing on a duplicate tag',
+      'gh release view $tag' in workflow_text and 'gh release upload $tag $package --clobber' in workflow_text
+      and 'gh release edit $tag' in workflow_text)
 check('Update archive requires exactly one root-level manager executable', 'executableEntries.Length != 1' in update_service_text)
 check('Update publishing format is documented with package and manifest requirements', (ROOT / 'Docs' / 'UPDATE_FEED_FORMAT.md').is_file() and 'packageUrl' in read(ROOT / 'Docs' / 'UPDATE_FEED_FORMAT.md') and 'sha256' in read(ROOT / 'Docs' / 'UPDATE_FEED_FORMAT.md'))
 check('Workshop preview service uses public Steam pages with an image host allowlist and local cache', 'steamcommunity.com/sharedfiles/filedetails' in preview_service and 'IsSteamImageHost' in preview_service and 'ModPreviewCache' in preview_service)

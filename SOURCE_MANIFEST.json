@@ -4,11 +4,11 @@
     "wpfRuntimeTestPerformed": false
   },
   "schemaVersion": 1,
-  "projectVersion": "5.1.1.1",
-  "generatedUtc": "2026-12-25T11:50:40.017895+00:00",
-  "fileCount": 131,
-  "sourceFileCount": 131,
-  "staticCheckCount": 427,
+  "projectVersion": "5.1.1.2",
+  "generatedUtc": "2026-12-25T12:22:12.266787+00:00",
+  "fileCount": 133,
+  "sourceFileCount": 133,
+  "staticCheckCount": 433,
   "files": [
     "src/DayZUM.V5/App.xaml",
     "src/DayZUM.V5/App.xaml.cs",
@@ -122,6 +122,7 @@
     "Docs/ECONOMY_CENTER.md",
     "Docs/FEATURE_ROADMAP_AR.md",
     "Docs/IMPLEMENTATION_NOTES.md",
+    "Docs/INSTALL_5.1.1.2_REPAIR_AR.md",
     "Docs/LEGACY_V4_MIGRATION_MAP.md",
     "Docs/NAVIGATION_FIX_14.md",
     "Docs/PHASE_1_BATCH_1_LIVE_COMMAND_CENTER_AR.md",
@@ -131,6 +132,7 @@
     "Docs/SHARP_UI_FIX_15.md",
     "Docs/STATIC_TEST_REPORT_AR.txt",
     "Docs/UPDATE_FEED_FORMAT.md",
+    "Docs/V5.1.1.2_REPAIR_NOTES_AR.md",
     "Docs/V5.1_HOTFIX_01_AR.md",
     "Docs/V5.1_HOTFIX_03_AR.md",
     "Docs/V5.1_MOD_LIBRARY_FIX_02_AR.md",
@@ -165,8 +167,8 @@
     },
     {
       "path": "src/DayZUM.V5/DayZUM.V5.csproj",
-      "bytes": 1546,
-      "sha256": "82cb4ae5885a7de08c540322a0787f5a2b22b9117f7c8e568116e4b45b318701"
+      "bytes": 1543,
+      "sha256": "0d8e64b6e5c9a2db1bda39a8a8e7400cc27fc84d903194c6111b9d2fa6411e09"
     },
     {
       "path": "src/DayZUM.V5/GlobalUsings.cs",
@@ -180,8 +182,8 @@
     },
     {
       "path": "src/DayZUM.V5/Localization/LocalizationManager.cs",
-      "bytes": 50378,
-      "sha256": "b6b4e347c50f1c0cdb0f5dea104c746f8476f19f32c432a1faf6e165b5e26db4"
+      "bytes": 50375,
+      "sha256": "a15dfa792b7ab84dd18aba9f2203ee1d9e183aff7e0adf64b3bca63639a0e603"
     },
     {
       "path": "src/DayZUM.V5/MainWindow.xaml",
@@ -270,8 +272,8 @@
     },
     {
       "path": "src/DayZUM.V5/Services/EconomyService.cs",
-      "bytes": 24454,
-      "sha256": "6254316f2db77072b3a21807ca80696b324dc29e41ecbf4dd144a04f84740b25"
+      "bytes": 25764,
+      "sha256": "fd589ea3150a04d7c38a77dcb5d6dd5bf9fec2fd795fdba2562ee3afc8825972"
     },
     {
       "path": "src/DayZUM.V5/Services/HealthScoreService.cs",
@@ -350,13 +352,13 @@
     },
     {
       "path": "src/DayZUM.V5/Services/TimeMachineService.cs",
-      "bytes": 57162,
-      "sha256": "0733dd4fcd815c0ecfaeee56904847bca7442609ec47a421b9a331fc6ea7ca88"
+      "bytes": 58098,
+      "sha256": "34ae139e90ba9d74cc2815484ce53a3836f76979b9c8f0c07c7a35c35cd049c9"
     },
     {
       "path": "src/DayZUM.V5/Services/UpdateService.cs",
-      "bytes": 16508,
-      "sha256": "c9483f4539a3465b2e47a9da27a77b09f3f9e7e6c7ead05878ab76a0c335df7e"
+      "bytes": 16505,
+      "sha256": "5b5d02d471d0c1c2b3eba2420519c9824ec7c089d834f453e5d703e54bf111eb"
     },
     {
       "path": "src/DayZUM.V5/Services/WorkshopLibraryService.cs",
@@ -405,8 +407,8 @@
     },
     {
       "path": "src/DayZUM.V5/ViewModels/MainViewModel.cs",
-      "bytes": 11616,
-      "sha256": "32b807570470b8a92acfe47e0b4a04c33ad60e7d8196b5af2ea22bfd29c9614f"
+      "bytes": 11671,
+      "sha256": "093a9e4dda58a1fd0afd6b8eb298dca1d842b99735ff6a277851e9baa63edfe5"
     },
     {
       "path": "src/DayZUM.V5/ViewModels/ModCenterPageViewModel.cs",
@@ -585,8 +587,8 @@
     },
     {
       "path": "Tests/EconomyHarness/Program.cs",
-      "bytes": 5414,
-      "sha256": "30f296261c3831b0a84f727798e3873366d1b4b5a824365b589f39996903759b"
+      "bytes": 6130,
+      "sha256": "f8c59d322888fbeba4e0dd2a68d014f0600d433d2c9f005b0346af4d65e78e0d"
     },
     {
       "path": "Tests/HOTFIX_01_MANUAL_TESTS_AR.md",
@@ -615,8 +617,8 @@
     },
     {
       "path": "Tests/Phase1RemainingHarness/Program.cs",
-      "bytes": 15049,
-      "sha256": "c708e233a92ea3e2b7dba33ed94b18d4a4af48a34a6ce45eb865c2a493ac6ff3"
+      "bytes": 15552,
+      "sha256": "3a329e18a4ce02a2cb498a58714234673bdf62c28cd6eae7ddd2b5fa318accb9"
     },
     {
       "path": "Tests/RCON_PROTOCOL_AND_PLAYER_FIXTURES_AR.md",
@@ -640,18 +642,18 @@
     },
     {
       "path": "Tests/verify_source.py",
-      "bytes": 110292,
-      "sha256": "a1344d528570e93d820a92c4443c42801eae05b7714e4b27aaedd92fcf8eaaec"
+      "bytes": 112029,
+      "sha256": "a9332403b87f17cf2d6b204f8ffc0fe6231024192fd469da9ba490574fd49653"
     },
     {
       "path": "Scripts/Check-Source.ps1",
-      "bytes": 6618,
-      "sha256": "0460a7f4e323f17b23815d52e8a684a5a71261b2e68310d7b7dc425f31ba04ce"
+      "bytes": 6615,
+      "sha256": "7e9d9e35ef3b0721632e57534c4cad96e81da1fb362278b462a38d9a2e5e1c91"
     },
     {
       "path": "Scripts/Generate-SourceManifest.py",
-      "bytes": 3094,
-      "sha256": "0e1a011c7078bf594a2f485e4fb1c6b7831f3e23138388dc8622a59b487b57f6"
+      "bytes": 3091,
+      "sha256": "ef5c3be03f5faf6ad60b3e52ec9e3a1586eb5b490347664d45fdc7385ce3f4c0"
     },
     {
       "path": "Scripts/Publish-WinX64.ps1",
@@ -680,8 +682,8 @@
     },
     {
       "path": "Docs/BUILD_AND_QA_STATUS_AR.md",
-      "bytes": 4761,
-      "sha256": "b54a7422f5e037a9b3946b144c4e8919a2c42f884ae8268e61a9619dc3430d73"
+      "bytes": 7776,
+      "sha256": "e460fc65ee74825ef69868c5251547ec327cc0e6846e10ab8d542f4b7a9fb1f0"
     },
     {
       "path": "Docs/DELIVERY_STATUS_AR.md",
@@ -702,6 +704,11 @@
       "path": "Docs/IMPLEMENTATION_NOTES.md",
       "bytes": 2691,
       "sha256": "e31a54ff55beec31f4b313cfc3c21e52d26a85db94727a1d34d67ff2bdeed56f"
+    },
+    {
+      "path": "Docs/INSTALL_5.1.1.2_REPAIR_AR.md",
+      "bytes": 3150,
+      "sha256": "c97cc65ea3e8fbb93c928aa9b4a2058e4ce5014fbb1ab56a4cdbb24149f6bd69"
     },
     {
       "path": "Docs/LEGACY_V4_MIGRATION_MAP.md",
@@ -745,8 +752,13 @@
     },
     {
       "path": "Docs/UPDATE_FEED_FORMAT.md",
-      "bytes": 1609,
-      "sha256": "723bde081401386658cc8b7e7c5c9883d57435e5798046dba34b688b27bf7cf8"
+      "bytes": 1606,
+      "sha256": "88f2a0b10db6ed4026ff9f857b721316d493606a321ebba2870764f5640f5809"
+    },
+    {
+      "path": "Docs/V5.1.1.2_REPAIR_NOTES_AR.md",
+      "bytes": 1913,
+      "sha256": "c3d331822b9114c289ac38a0551d8d65ad648797efb9071e9f04a1f477427413"
     },
     {
       "path": "Docs/V5.1_HOTFIX_01_AR.md",
@@ -780,8 +792,8 @@
     },
     {
       "path": ".github/workflows/publish-update.yml",
-      "bytes": 3416,
-      "sha256": "15408d4c673a14a000f832894645dd9db585834bfea58397aa23569d79add6bd"
+      "bytes": 6142,
+      "sha256": "f24542a67c14c1fa538400ae33c290206ff045ea8e07a5ae14567c8ef944d64f"
     },
     {
       "path": "README.md",
